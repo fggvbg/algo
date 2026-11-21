@@ -283,8 +283,6 @@ def play_game():
     map_id = 1
     grid, cow, wolf = build_map(map_id)
     last_dir = (1, 0)
-    blink_aim = False
-    blink_ready_at = 0.0
     wolf_interval = 0.35
     next_wolf_move = time.perf_counter() + wolf_interval
     status = "Убегай от Волка! Он бежит в реальном времени по A*."
@@ -310,20 +308,14 @@ def play_game():
             elif not path:
                 status = "Путь не найден! Волк замурован."
 
-        cd_left = max(0.0, blink_ready_at - now)
-        blink_text = (
-            "ПРИЦЕЛ (жми W/A/S/D)"
-            if blink_aim
-            else ("ГОТОВ" if cd_left == 0 else f"КД {cd_left:.1f}с")
-        )
-
         # Перерисовываем экран с позиции (1, 1) без мигания
         buf = ["\033[H"]
         buf.append(f"=== A* ПОГОНЯ: КОРОВА (P) vs ВОЛК (M) | Карта {map_id}/4 ===          \n")
         buf.append(f"Статус: {status:<65}\n")
         buf.append(
-            f"Blink [C]: {blink_text:<22} | Узлов A*: {len(visited):<4} | "
-            f"Длина пути: {str(len(path) - 1) if path else 'НЕТ':<5}\n"
+            f"Узлов A*: {len(visited):<4} | "
+            f"Длина пути: {str(len(path) - 1) if path else 'НЕТ':<5} | "
+            f"Ставь/ломай стены на [F]\n"
         )
         buf.append("-" * 65 + "\n")
 
@@ -349,7 +341,7 @@ def play_game():
 
         buf.append("-" * 65 + "\n")
         buf.append("P Корова | M Волк | * маршрут A* | o проверено A* | # стена     \n")
-        buf.append("[WASD/Стрелки] шаг | [C] блинк | [F] стена | [1-4] карта | [B] таблица | [R] рестарт | [Q] выход\n")
+        buf.append("[WASD/Стрелки] шаг | [F] стена | [1-4] карта | [B] таблица | [R] рестарт | [Q] выход\n")
         sys.stdout.write("".join(buf))
         sys.stdout.flush()
 
@@ -366,8 +358,6 @@ def play_game():
             if cmd in ("1", "2", "3", "4"):
                 map_id = int(cmd)
                 grid, cow, wolf = build_map(map_id)
-                blink_aim = False
-                blink_ready_at = 0.0
                 game_over = False
                 next_wolf_move = time.perf_counter() + wolf_interval
                 status = f"Загружена карта {map_id}."
@@ -375,8 +365,6 @@ def play_game():
                 continue
             if cmd == "r":
                 grid, cow, wolf = build_map(map_id)
-                blink_aim = False
-                blink_ready_at = 0.0
                 game_over = False
                 next_wolf_move = time.perf_counter() + wolf_interval
                 status = "Раунд перезапущен!"
@@ -384,13 +372,7 @@ def play_game():
                 continue
 
             if not game_over:
-                if cmd == "c":
-                    if cd_left > 0:
-                        status = f"Blink перезаряжается ({cd_left:.1f}с)!"
-                    else:
-                        blink_aim = not blink_aim
-                        status = "Выбери направление блинка (WASD/Стрелки)!" if blink_aim else "Блинк отменён."
-                elif cmd == "f":
+                if cmd == "f":
                     tx, ty = cow[0] + last_dir[0], cow[1] + last_dir[1]
                     if 0 < tx < len(grid[0]) - 1 and 0 < ty < len(grid) - 1 and (tx, ty) != wolf:
                         grid[ty][tx] = 0 if grid[ty][tx] == 1 else 1
@@ -400,31 +382,14 @@ def play_game():
                 elif cmd == "move" and direction is not None:
                     dx, dy = direction
                     last_dir = (dx, dy)
-                    if blink_aim:
-                        blink_aim = False
-                        target = cow
-                        for _ in range(3):
-                            nx, ny = target[0] + dx, target[1] + dy
-                            if not is_walkable(grid, nx, ny):
-                                break
-                            target = (nx, ny)
-                        if target != cow:
-                            cow = target
-                            blink_ready_at = time.perf_counter() + 3.0
-                            status = "МУУУ! Blink выполнен!"
-                            if HAS_SOUND:
-                                winsound.Beep(520, 90)
-                        else:
-                            status = "Вплотную стена — блинк не сработал."
+                    nx, ny = cow[0] + dx, cow[1] + dy
+                    if is_walkable(grid, nx, ny):
+                        cow = (nx, ny)
+                        if cow == wolf:
+                            game_over = True
+                            status = "ПОРАЖЕНИЕ! Ты набежал на волка. Жми R!"
                     else:
-                        nx, ny = cow[0] + dx, cow[1] + dy
-                        if is_walkable(grid, nx, ny):
-                            cow = (nx, ny)
-                            if cow == wolf:
-                                game_over = True
-                                status = "ПОРАЖЕНИЕ! Ты набежал на волка. Жми R!"
-                        else:
-                            status = "Там стена!"
+                        status = "Там стена!"
 
         time.sleep(0.03)
 
