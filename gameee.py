@@ -283,7 +283,7 @@ def play_game():
     map_id = 1
     grid, cow, wolf = build_map(map_id)
     last_dir = (1, 0)
-    wolf_interval = 0.35
+    wolf_interval = 1.2
     next_wolf_move = time.perf_counter() + wolf_interval
     status = "Убегай от Волка! Он бежит в реальном времени по A*."
     game_over = False
