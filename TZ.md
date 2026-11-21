@@ -47,3 +47,4 @@
 * **Python 3** (стандартная библиотека: `heapq`, `msvcrt`, `os`, `sys`, `time`, `random`, `winsound`).
 * **Unity (C#)** — ветка `unity-project`.
 * **Git / GitLab** — разделение веток `main` и `unity-project`.
+[Скачать готовый билд Unity](https://drive.google.com/drive/folders/1Uw5rZbQHNnpfEqBe3GHkUZM6EJ-RwQ0M)
