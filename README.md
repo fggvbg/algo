@@ -42,13 +42,16 @@ Windows-модуль `msvcrt`; на Linux/macOS потребуется заме�
 ## Быстрый старт
 
 Главный способ запуска — одна универсальная команда. Она не требует Git и
-ручного скачивания файлов: сама загружает архив ветки `main` с GitHub,
+ручного скачивания файлов: сама загружает архив релиза `v0.1.0` с GitHub,
 распаковывает его во временную папку, запускает игру и удаляет временные файлы
 после выхода.
 
 ```bash
-python -c "import urllib.request,zipfile,io,tempfile,os,subprocess,sys; d=tempfile.TemporaryDirectory(); zipfile.ZipFile(io.BytesIO(urllib.request.urlopen('https://github.com/fggvbg/algo/archive/refs/heads/main.zip').read())).extractall(d.name); subprocess.run([sys.executable,'main.py'],cwd=os.path.join(d.name,'algo-main')); d.cleanup()"
+python -c "import urllib.request,zipfile,io,tempfile,os,subprocess,sys; d=tempfile.TemporaryDirectory(); zipfile.ZipFile(io.BytesIO(urllib.request.urlopen('https://github.com/fggvbg/algo/archive/refs/tags/v0.1.0.zip').read())).extractall(d.name); root=os.path.join(d.name,os.listdir(d.name)[0]); subprocess.run([sys.executable,'main.py'],cwd=root); d.cleanup()"
 ```
+
+Команда зафиксирована на релизе `v0.1.0`: она всегда скачивает именно эту
+версию, а не последнее состояние ветки `main`.
 
 Команда запускает `main.py` без аргументов: сначала бенчмарк на четырёх картах
 (с ожиданием Enter), затем интерактивная игра. Нужны только Python 3.8+ и
