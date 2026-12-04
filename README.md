@@ -41,33 +41,27 @@ Windows-модуль `msvcrt`; на Linux/macOS потребуется заме�
 
 ## Быстрый старт
 
-Перейдите в каталог, содержащий `main.py`, и выполните:
+Главный способ запуска — одна универсальная команда. Она не требует Git и
+ручного скачивания файлов: сама загружает архив ветки `main` с GitHub,
+распаковывает его во временную папку, запускает игру и удаляет временные файлы
+после выхода.
 
 ```bash
-# Полный запуск: бенчмарк (с ожиданием Enter), затем игра
-python main.py
+python -c "import urllib.request,zipfile,io,tempfile,os,subprocess,sys; d=tempfile.TemporaryDirectory(); zipfile.ZipFile(io.BytesIO(urllib.request.urlopen('https://github.com/fggvbg/algo/archive/refs/heads/main.zip').read())).extractall(d.name); subprocess.run([sys.executable,'main.py'],cwd=os.path.join(d.name,'algo-main')); d.cleanup()"
+```
 
-# Только бенчмарк, без ожидания Enter и без запуска игры
+Команда запускает `main.py` без аргументов: сначала бенчмарк на четырёх картах
+(с ожиданием Enter), затем интерактивная игра. Нужны только Python 3.8+ и
+доступ в интернет; Git и `pip` не требуются.
+
+Если репозиторий уже скачан локально, из его корня доступны обычные команды:
+
+```bash
+python main.py              # бенчмарк, затем игра
 python main.py --benchmark-only
-
-# Сразу игра, без стартового бенчмарка
 python main.py --play-only
-
-# Справка по аргументам
 python main.py --help
 ```
-
-Клонирование репозитория:
-
-```bash
-git clone https://github.com/fggvbg/algo.git
-cd algo
-python main.py
-```
-
-> Запускайте команды из корня проекта: модули импортируют друг друга по
-> именам файлов (`from maps import ...`), поэтому запуск из другого каталога
-> без настройки `PYTHONPATH` приведёт к `ModuleNotFoundError`.
 
 ## Структура проекта
 
