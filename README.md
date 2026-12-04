@@ -60,7 +60,7 @@ python main.py --help
 Клонирование репозитория:
 
 ```bash
-git clone https://gitlab.com/xzcc-group/algo.git
+git clone https://github.com/fggvbg/algo.git
 cd algo
 python main.py
 ```
