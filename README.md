@@ -286,3 +286,23 @@ python -m unittest discover -s tests -v
 - Встроенные unittest и pydoc — тесты и документация без внешних зависимостей и сборочных циклов.
 - Честные замеры: BFS/Dijkstra/A* в одном процессе и одном наборе данных, без разрозненных бенчей.
 
+## Документация
+
+- [Техническое руководство разработчика (DOCS.md)](DOCS.md) — архитектура модулей, контракты API, формат карт, математическая модель A\* и tie-breaking `h * 1.001`.
+- [Спецификация (SPEC.md)](SPEC.md), [План работ (PLAN.md)](PLAN.md), [Журнал прогресса (PROGRESS.md)](PROGRESS.md), [Сравнение стеков (docs/STACK_COMPARISON.md)](docs/STACK_COMPARISON.md).
+- [HTML-справочник API (`docs/api/`)](docs/api/algorithms.html) — автогенерируемая документация по исходному коду на базе встроенного `pydoc`.
+- Конфигурация портала документации: [mkdocs.yml](mkdocs.yml).
+
+Пересборка HTML-документации `pydoc` одной командой (без сторонних зависимостей):
+
+```bash
+python docs/generate_docs.py
+```
+
+Предпросмотр через MkDocs (при наличии установленного `mkdocs`):
+
+```bash
+mkdocs serve
+```
+
+

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module algorithms</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">algorithms</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:c%3A%5Cprojects%5Calgo%5Calgorithms.py">c:\projects\algo\algorithms.py</a></td></tr></table>
+    <p><span class="code">Ядро&nbsp;алгоритмов&nbsp;поиска&nbsp;кратчайшего&nbsp;пути&nbsp;на&nbsp;4-связной&nbsp;сетке:&nbsp;A*,&nbsp;Dijkstra,&nbsp;BFS.<br>
+&nbsp;<br>
+Модуль&nbsp;полностью&nbsp;изолирован&nbsp;от&nbsp;консольного&nbsp;ввода-вывода&nbsp;и&nbsp;звука&nbsp;(зависит<br>
+только&nbsp;от&nbsp;``maps.py``&nbsp;и&nbsp;стандартной&nbsp;библиотеки).&nbsp;Все&nbsp;функции&nbsp;поиска<br>
+реализуют&nbsp;единый&nbsp;контракт&nbsp;возврата:&nbsp;``(path,&nbsp;visited,&nbsp;elapsed_ms)``.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="heapq.html">heapq</a><br>
+</td><td class="multicolumn"><a href="time.html">time</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-astar"><strong>astar</strong></a>(grid, start: tuple, goal: tuple)</dt><dd><span class="code">Выполняет&nbsp;эвристический&nbsp;поиск&nbsp;кратчайшего&nbsp;пути&nbsp;алгоритмом&nbsp;A*.<br>
+&nbsp;<br>
+Использует&nbsp;двоичную&nbsp;кучу&nbsp;``heapq``,&nbsp;допустимую&nbsp;манхэттенскую&nbsp;эвристику<br>
+``h&nbsp;=&nbsp;|x&nbsp;-&nbsp;goal_x|&nbsp;+&nbsp;|y&nbsp;-&nbsp;goal_y|``&nbsp;и&nbsp;вторичный&nbsp;ключ&nbsp;приоритета<br>
+``h&nbsp;*&nbsp;1.001``&nbsp;для&nbsp;разрешения&nbsp;равенств&nbsp;(tie-breaking)&nbsp;в&nbsp;пользу&nbsp;узлов,<br>
+ближайших&nbsp;к&nbsp;цели.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;grid&nbsp;(list[list[int]]):&nbsp;Двумерная&nbsp;матрица&nbsp;сетки&nbsp;``grid[y][x]``.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;start&nbsp;(tuple[int,&nbsp;int]):&nbsp;Стартовая&nbsp;позиция&nbsp;``(x,&nbsp;y)``.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;goal&nbsp;(tuple[int,&nbsp;int]):&nbsp;Целевая&nbsp;позиция&nbsp;``(x,&nbsp;y)``.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;tuple[list[tuple[int,&nbsp;int]]&nbsp;|&nbsp;None,&nbsp;set[tuple[int,&nbsp;int]],&nbsp;float]:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Единый&nbsp;контракт&nbsp;``(path,&nbsp;visited,&nbsp;elapsed_ms)``,&nbsp;где:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;``path``&nbsp;—&nbsp;список&nbsp;координат&nbsp;кратчайшего&nbsp;пути&nbsp;от&nbsp;``start``&nbsp;до<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;``goal``&nbsp;или&nbsp;``None``,&nbsp;если&nbsp;путь&nbsp;не&nbsp;найден&nbsp;/&nbsp;старт&nbsp;или&nbsp;цель<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;непроходимы;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;``visited``&nbsp;—&nbsp;множество&nbsp;закрытых&nbsp;(обработанных)&nbsp;узлов;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;``elapsed_ms``&nbsp;—&nbsp;время&nbsp;выполнения&nbsp;поиска&nbsp;в&nbsp;миллисекундах.</span></dd></dl>
+ <dl><dt><a name="-bfs"><strong>bfs</strong></a>(grid, start: tuple, goal: tuple)</dt><dd><span class="code">Выполняет&nbsp;послойный&nbsp;поиск&nbsp;кратчайшего&nbsp;пути&nbsp;в&nbsp;ширину&nbsp;(BFS).<br>
+&nbsp;<br>
+Использует&nbsp;двустороннюю&nbsp;очередь&nbsp;``collections.deque``&nbsp;на&nbsp;невзвешенной<br>
+4-связной&nbsp;сетке.&nbsp;Множество&nbsp;``visited``&nbsp;пополняется&nbsp;при&nbsp;постановке&nbsp;узла&nbsp;в<br>
+очередь.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;grid&nbsp;(list[list[int]]):&nbsp;Двумерная&nbsp;матрица&nbsp;сетки&nbsp;``grid[y][x]``.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;start&nbsp;(tuple[int,&nbsp;int]):&nbsp;Стартовая&nbsp;позиция&nbsp;``(x,&nbsp;y)``.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;goal&nbsp;(tuple[int,&nbsp;int]):&nbsp;Целевая&nbsp;позиция&nbsp;``(x,&nbsp;y)``.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;tuple[list[tuple[int,&nbsp;int]]&nbsp;|&nbsp;None,&nbsp;set[tuple[int,&nbsp;int]],&nbsp;float]:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Единый&nbsp;контракт&nbsp;``(path,&nbsp;visited,&nbsp;elapsed_ms)``,&nbsp;где&nbsp;``path``&nbsp;—<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;кратчайший&nbsp;путь&nbsp;или&nbsp;``None``&nbsp;при&nbsp;недостижимости&nbsp;цели,&nbsp;``visited``&nbsp;—<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;множество&nbsp;посещённых&nbsp;узлов,&nbsp;``elapsed_ms``&nbsp;—&nbsp;время&nbsp;в&nbsp;мс.</span></dd></dl>
+ <dl><dt><a name="-dijkstra"><strong>dijkstra</strong></a>(grid, start: tuple, goal: tuple)</dt><dd><span class="code">Выполняет&nbsp;поиск&nbsp;кратчайшего&nbsp;пути&nbsp;алгоритмом&nbsp;Дейкстры&nbsp;без&nbsp;эвристики.<br>
+&nbsp;<br>
+Использует&nbsp;двоичную&nbsp;кучу&nbsp;``heapq``&nbsp;с&nbsp;приоритетом&nbsp;по&nbsp;фактической&nbsp;стоимости<br>
+маршрута&nbsp;``g(n)``&nbsp;и&nbsp;монотонным&nbsp;счётчиком&nbsp;для&nbsp;детерминированного&nbsp;порядка.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;grid&nbsp;(list[list[int]]):&nbsp;Двумерная&nbsp;матрица&nbsp;сетки&nbsp;``grid[y][x]``.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;start&nbsp;(tuple[int,&nbsp;int]):&nbsp;Стартовая&nbsp;позиция&nbsp;``(x,&nbsp;y)``.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;goal&nbsp;(tuple[int,&nbsp;int]):&nbsp;Целевая&nbsp;позиция&nbsp;``(x,&nbsp;y)``.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;tuple[list[tuple[int,&nbsp;int]]&nbsp;|&nbsp;None,&nbsp;set[tuple[int,&nbsp;int]],&nbsp;float]:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Единый&nbsp;контракт&nbsp;``(path,&nbsp;visited,&nbsp;elapsed_ms)``,&nbsp;где&nbsp;``path``&nbsp;—<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;кратчайший&nbsp;путь&nbsp;или&nbsp;``None``&nbsp;при&nbsp;недостижимости&nbsp;цели,&nbsp;``visited``&nbsp;—<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;множество&nbsp;обработанных&nbsp;узлов,&nbsp;``elapsed_ms``&nbsp;—&nbsp;время&nbsp;в&nbsp;мс.</span></dd></dl>
+ <dl><dt><a name="-reconstruct"><strong>reconstruct</strong></a>(parent: dict, goal: tuple) -&gt; list</dt><dd><span class="code">Восстанавливает&nbsp;кратчайший&nbsp;маршрут&nbsp;от&nbsp;старта&nbsp;до&nbsp;цели&nbsp;по&nbsp;словарю&nbsp;предков.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;parent&nbsp;(dict[tuple[int,&nbsp;int],&nbsp;tuple[int,&nbsp;int]]):&nbsp;Словарь&nbsp;переходов<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;вида&nbsp;``{узел:&nbsp;предок}``,&nbsp;сформированный&nbsp;в&nbsp;процессе&nbsp;поиска.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;goal&nbsp;(tuple[int,&nbsp;int]):&nbsp;Целевая&nbsp;координата&nbsp;``(x,&nbsp;y)``.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;list[tuple[int,&nbsp;int]]:&nbsp;Упорядоченный&nbsp;список&nbsp;координат&nbsp;от&nbsp;стартовой<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;клетки&nbsp;до&nbsp;``goal``&nbsp;включительно.&nbsp;Если&nbsp;``goal``&nbsp;отсутствует&nbsp;в<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;``parent``&nbsp;(например,&nbsp;``start&nbsp;==&nbsp;goal``),&nbsp;возвращает&nbsp;``[goal]``.</span></dd></dl>
+</td></tr></table>
+</body></html>

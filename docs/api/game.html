@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module game</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">game</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:c%3A%5Cprojects%5Calgo%5Cgame.py">c:\projects\algo\game.py</a></td></tr></table>
+    <p><span class="code">Интерактивный&nbsp;игровой&nbsp;цикл&nbsp;преследования&nbsp;в&nbsp;реальном&nbsp;времени&nbsp;с&nbsp;динамическими&nbsp;стенами.<br>
+&nbsp;<br>
+Модуль&nbsp;реализует&nbsp;симуляцию&nbsp;«Корова&nbsp;(P)&nbsp;против&nbsp;Волка&nbsp;(M)»,&nbsp;где&nbsp;автономный&nbsp;агент<br>
+преследует&nbsp;игрока&nbsp;по&nbsp;кратчайшему&nbsp;маршруту&nbsp;A*&nbsp;с&nbsp;шагом&nbsp;раз&nbsp;в&nbsp;``WOLF_INTERVAL_SEC``,<br>
+а&nbsp;игрок&nbsp;может&nbsp;перемещаться&nbsp;и&nbsp;динамически&nbsp;устанавливать/ломать&nbsp;препятствия.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="time.html">time</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-play_game"><strong>play_game</strong></a>() -&gt; None</dt><dd><span class="code">Запускает&nbsp;основной&nbsp;игровой&nbsp;цикл&nbsp;симуляции&nbsp;«Корова&nbsp;(P)&nbsp;vs&nbsp;Волк&nbsp;(M)».<br>
+&nbsp;<br>
+На&nbsp;каждой&nbsp;итерации&nbsp;цикла&nbsp;(период&nbsp;``FRAME_DELAY_SEC``):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;пока&nbsp;раунд&nbsp;не&nbsp;завершён&nbsp;(``not&nbsp;game_over``),&nbsp;пересчитывает&nbsp;маршрут<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;``astar(grid,&nbsp;wolf,&nbsp;cow)``;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;по&nbsp;таймеру&nbsp;``WOLF_INTERVAL_SEC``&nbsp;перемещает&nbsp;Волка&nbsp;на&nbsp;``path[1]``,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;обрабатывая&nbsp;поимку&nbsp;Коровы&nbsp;или&nbsp;полную&nbsp;изоляцию&nbsp;(«Волк&nbsp;замурован»);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;отрисовывает&nbsp;кадр&nbsp;через&nbsp;``render_frame()``;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;опрашивает&nbsp;клавиатуру&nbsp;через&nbsp;``poll_key()``:&nbsp;движение&nbsp;(``WASD``/стрелки),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;переключение&nbsp;динамической&nbsp;стены&nbsp;(``F``&nbsp;с&nbsp;защитой&nbsp;рамки&nbsp;и&nbsp;клетки&nbsp;Волка),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;выбор&nbsp;карты&nbsp;(``1..4``),&nbsp;вызов&nbsp;бенчмарка&nbsp;(``B``),&nbsp;рестарт&nbsp;(``R``)&nbsp;и<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;выход&nbsp;(``Q``).<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;None</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>FRAME_DELAY_SEC</strong> = 0.03<br>
+<strong>WOLF_INTERVAL_SEC</strong> = 1.2</td></tr></table>
+</body></html>

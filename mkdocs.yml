@@ -1,0 +1,16 @@
+site_name: "ПК поиска пути A* (Algo)"
+site_description: "Техническая и проектная документация программного комплекса поиска пути A*, Дейкстры и BFS"
+repo_url: "https://github.com/fggvbg/algo"
+docs_dir: "."
+site_dir: "site"
+
+theme:
+  name: readthedocs
+
+nav:
+  - Обзор и быстрый старт: README.md
+  - Руководство разработчика (API и архитектура): DOCS.md
+  - Спецификация (SPEC): SPEC.md
+  - План работ (PLAN): PLAN.md
+  - Журнал прогресса (PROGRESS): PROGRESS.md
+  - Сравнение стеков разработки: docs/STACK_COMPARISON.md

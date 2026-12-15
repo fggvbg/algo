@@ -12,11 +12,12 @@
 
 ## Сделано в текущей сессии
 1. Через `qwen4_explore` изучены все 7 Python-модулей (`main.py`, `config.py`, `maps.py`, `algorithms.py`, `io_handler.py`, `benchmark.py`, `game.py`) и составлен полный реестр функций.
-2. Выполнена сверка с GitHub `fggvbg/algo` (`main` / `v0.1.0` и `TZ`): локальный код полностью актуален (в `game.py` уже присутствует `play_beep()` при набегании на волка), добавлен `.gitignore`.
+2. Выполнена сверка с GitHub `fggvbg/algo` (`main` / `v0.1.0` и `TZ`): локальный код полностью актуален (в `game.py` уже присутствует `play_beep()` при набегании на волка), добавлен `.gitignore`, актуальная версия ТЗ (`docs/ТЗ_Поиск_пути_A_star_ГОСТ_34_602_2020-v2.docx`) подтверждена в обеих ветках (`main` и `origin/TZ`).
 3. Обновлён `C:\Users\baran\Downloads\ТЗ_Поиск_пути_A_star_ГОСТ_34_602_2020-v2.docx` и его копия в `docs/`: добавлены требования `Ф-14`/`FR-014` и `NFR-009` по модульному тестированию на `unittest` и описание `tests/`.
 4. По TDD создан набор unit-тестов в `tests/` (минимум 1 тест на каждую функцию проекта, с `unittest.mock.patch` для `msvcrt`, `winsound`, `sys.stdout` и игрового цикла).
 5. Через `qwen4_draft` внесены минимальные фиксы в `maps.py` (валидация `map_id`) и `game.py` (пропуск `astar()` при `game_over` и сброс `last_dir` при рестарте/смене карты).
-6. Проверены `python -m unittest discover -s tests -v` (через `qwen4_check`, `22` теста — `OK`), `python -m py_compile`, `python main.py --benchmark-only` и `git diff`.
+6. Проверены `python -m unittest discover -s tests -v` (`22` теста — `OK`), `python -m py_compile`, `python main.py --benchmark-only` и `git diff`.
+7. Закрыт Этап 7 (системы документирования): во все 7 модулей добавлены Google Style docstrings, сгенерирована HTML-документация `pydoc` в `docs/api/` (`docs/generate_docs.py`), создан `mkdocs.yml`, полностью переписан `DOCS.md`, добавлен раздел «Документация» в `README.md`, подготовлен релизный тег `v1.0.0`.
 
 ## Следующие шаги
-- Проект готов к сдаче и приёмке по сценариям раздела 7.2 ТЗ.
+- Все 7 этапов лабораторных работ закрыты; проект готов к сдаче и приёмке.

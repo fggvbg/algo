@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module maps</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">maps</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:c%3A%5Cprojects%5Calgo%5Cmaps.py">c:\projects\algo\maps.py</a></td></tr></table>
+    <p><span class="code">Генерация&nbsp;детерминированных&nbsp;тестовых&nbsp;карт&nbsp;и&nbsp;проверки&nbsp;проходимости&nbsp;сетки.<br>
+&nbsp;<br>
+Модуль&nbsp;определяет&nbsp;2D-представление&nbsp;сетки&nbsp;``grid[y][x]``&nbsp;(``0``&nbsp;—&nbsp;свободная<br>
+клетка,&nbsp;``1``&nbsp;—&nbsp;стена),&nbsp;координатную&nbsp;систему&nbsp;``(x,&nbsp;y)``&nbsp;и&nbsp;базовые&nbsp;операции<br>
+проверки&nbsp;проходимости&nbsp;и&nbsp;4-связной&nbsp;смежности.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="random.html">random</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-build_map"><strong>build_map</strong></a>(map_id: int)</dt><dd><span class="code">Создаёт&nbsp;эталонную&nbsp;2D-карту&nbsp;по&nbsp;идентификатору.<br>
+&nbsp;<br>
+Доступные&nbsp;карты:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;``1``&nbsp;—&nbsp;лабиринт&nbsp;17x17&nbsp;(Recursive&nbsp;Backtracker,&nbsp;``seed=42``&nbsp;+&nbsp;2&nbsp;петли);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;``2``&nbsp;—&nbsp;открытое&nbsp;поле&nbsp;15x15&nbsp;с&nbsp;U-образной&nbsp;ловушкой;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;``3``&nbsp;—&nbsp;поле&nbsp;15x15&nbsp;с&nbsp;полностью&nbsp;замурованным&nbsp;финишем&nbsp;(пути&nbsp;нет);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;``4``&nbsp;—&nbsp;большое&nbsp;поле&nbsp;35x35&nbsp;(25%&nbsp;случайных&nbsp;стен,&nbsp;``seed=2026``&nbsp;+&nbsp;змеевидный&nbsp;коридор).<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;map_id&nbsp;(int):&nbsp;Идентификатор&nbsp;карты&nbsp;в&nbsp;диапазоне&nbsp;``1..4``.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;tuple[list[list[int]],&nbsp;tuple[int,&nbsp;int],&nbsp;tuple[int,&nbsp;int]]:&nbsp;Кортеж<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;``(grid,&nbsp;start,&nbsp;goal)``,&nbsp;где&nbsp;``grid``&nbsp;—&nbsp;матрица&nbsp;высотой&nbsp;``H``&nbsp;и<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;шириной&nbsp;``W``&nbsp;со&nbsp;значениями&nbsp;``0``&nbsp;(проходимо)&nbsp;и&nbsp;``1``&nbsp;(стена),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;``start``&nbsp;и&nbsp;``goal``&nbsp;—&nbsp;координаты&nbsp;``(x,&nbsp;y)``.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Если&nbsp;``map_id``&nbsp;является&nbsp;``bool``&nbsp;или&nbsp;не&nbsp;входит&nbsp;в&nbsp;``(1,&nbsp;2,&nbsp;3,&nbsp;4)``.</span></dd></dl>
+ <dl><dt><a name="-get_neighbors"><strong>get_neighbors</strong></a>(grid, pos)</dt><dd><span class="code">Генерирует&nbsp;4-связных&nbsp;проходимых&nbsp;соседей&nbsp;для&nbsp;указанной&nbsp;клетки.<br>
+&nbsp;<br>
+Порядок&nbsp;обхода&nbsp;соседей:&nbsp;вправо,&nbsp;влево,&nbsp;вниз,&nbsp;вверх.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;grid&nbsp;(list[list[int]]):&nbsp;Двумерная&nbsp;матрица&nbsp;сетки&nbsp;``grid[y][x]``.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;pos&nbsp;(tuple[int,&nbsp;int]):&nbsp;Текущая&nbsp;координата&nbsp;``(x,&nbsp;y)``.<br>
+&nbsp;<br>
+Yields:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;tuple[int,&nbsp;int]:&nbsp;Координаты&nbsp;``(nx,&nbsp;ny)``&nbsp;каждого&nbsp;проходимого&nbsp;соседа.</span></dd></dl>
+ <dl><dt><a name="-is_walkable"><strong>is_walkable</strong></a>(grid, x: int, y: int) -&gt; bool</dt><dd><span class="code">Проверяет,&nbsp;находится&nbsp;ли&nbsp;клетка&nbsp;в&nbsp;пределах&nbsp;сетки&nbsp;и&nbsp;свободна&nbsp;ли&nbsp;она.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;grid&nbsp;(list[list[int]]):&nbsp;Двумерная&nbsp;матрица&nbsp;сетки&nbsp;``grid[y][x]``.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;x&nbsp;(int):&nbsp;Горизонтальная&nbsp;координата&nbsp;(столбец).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;y&nbsp;(int):&nbsp;Вертикальная&nbsp;координата&nbsp;(строка).<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;bool:&nbsp;``True``,&nbsp;если&nbsp;``0&nbsp;&lt;=&nbsp;y&nbsp;&lt;&nbsp;len(grid)``,&nbsp;``0&nbsp;&lt;=&nbsp;x&nbsp;&lt;&nbsp;len(grid[0])``<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;и&nbsp;``grid[y][x]&nbsp;==&nbsp;0``;&nbsp;иначе&nbsp;``False``.</span></dd></dl>
+</td></tr></table>
+</body></html>

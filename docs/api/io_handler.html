@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module io_handler</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">io_handler</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:c%3A%5Cprojects%5Calgo%5Cio_handler.py">c:\projects\algo\io_handler.py</a></td></tr></table>
+    <p><span class="code">Слой&nbsp;консольного&nbsp;ввода-вывода,&nbsp;буферизованной&nbsp;отрисовки&nbsp;и&nbsp;звукового&nbsp;оповещения.<br>
+&nbsp;<br>
+Модуль&nbsp;изолирует&nbsp;все&nbsp;платформозависимые&nbsp;вызовы&nbsp;(``msvcrt``,&nbsp;``winsound``,<br>
+``os.system``),&nbsp;обеспечивая&nbsp;неблокирующий&nbsp;опрос&nbsp;клавиатуры,&nbsp;перерисовку&nbsp;экрана<br>
+без&nbsp;мерцания&nbsp;через&nbsp;ANSI-последовательность&nbsp;``\033[H``&nbsp;и&nbsp;отказоустойчивый<br>
+звуковой&nbsp;сигнал&nbsp;при&nbsp;поражении.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="msvcrt.html">msvcrt</a><br>
+</td><td class="multicolumn"><a href="os.html">os</a><br>
+</td><td class="multicolumn"><a href="sys.html">sys</a><br>
+</td><td class="multicolumn"><a href="winsound.html">winsound</a><br>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-clear_screen"><strong>clear_screen</strong></a>() -&gt; None</dt><dd><span class="code">Выполняет&nbsp;полную&nbsp;очистку&nbsp;экрана&nbsp;консоли.<br>
+&nbsp;<br>
+Использует&nbsp;команду&nbsp;``cls``&nbsp;в&nbsp;Windows&nbsp;(``os.name&nbsp;==&nbsp;"nt"``)&nbsp;и&nbsp;``clear``<br>
+в&nbsp;POSIX-системах.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;None</span></dd></dl>
+ <dl><dt><a name="-init_console"><strong>init_console</strong></a>() -&gt; None</dt><dd><span class="code">Активирует&nbsp;поддержку&nbsp;ANSI-последовательностей&nbsp;в&nbsp;консоли&nbsp;Windows.<br>
+&nbsp;<br>
+Выполняет&nbsp;``os.system("")``,&nbsp;что&nbsp;переводит&nbsp;``cmd.exe``&nbsp;в&nbsp;режим&nbsp;обработки<br>
+виртуального&nbsp;терминала&nbsp;для&nbsp;корректной&nbsp;работы&nbsp;``\033[H``.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;None</span></dd></dl>
+ <dl><dt><a name="-play_beep"><strong>play_beep</strong></a>() -&gt; None</dt><dd><span class="code">Воспроизводит&nbsp;звуковой&nbsp;сигнал&nbsp;поражения&nbsp;при&nbsp;доступности&nbsp;``winsound``.<br>
+&nbsp;<br>
+Если&nbsp;``HAS_SOUND&nbsp;==&nbsp;False``&nbsp;(например,&nbsp;вне&nbsp;Windows),&nbsp;завершается&nbsp;без<br>
+действий&nbsp;и&nbsp;без&nbsp;генерации&nbsp;исключений.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;None</span></dd></dl>
+ <dl><dt><a name="-poll_key"><strong>poll_key</strong></a>()</dt><dd><span class="code">Выполняет&nbsp;неблокирующее&nbsp;чтение&nbsp;нажатой&nbsp;клавиши&nbsp;клавиатуры.<br>
+&nbsp;<br>
+Поддерживает&nbsp;клавиши&nbsp;``WASD``,&nbsp;стрелки&nbsp;(``msvcrt``&nbsp;extended&nbsp;codes<br>
+``\x00``&nbsp;/&nbsp;``\xe0``)&nbsp;и&nbsp;одиночные&nbsp;символьные&nbsp;команды&nbsp;(``F``,&nbsp;``1..4``,<br>
+``B``,&nbsp;``R``,&nbsp;``Q``).&nbsp;Вне&nbsp;Windows&nbsp;или&nbsp;при&nbsp;пустом&nbsp;буфере&nbsp;возвращает<br>
+``(None,&nbsp;None)``.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;tuple[str&nbsp;|&nbsp;None,&nbsp;tuple[int,&nbsp;int]&nbsp;|&nbsp;None]:&nbsp;Пара&nbsp;``(cmd,&nbsp;direction)``,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;где&nbsp;для&nbsp;движения&nbsp;``cmd&nbsp;==&nbsp;"move"``&nbsp;и&nbsp;``direction&nbsp;==&nbsp;(dx,&nbsp;dy)``<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(либо&nbsp;``None``&nbsp;для&nbsp;неизвестного&nbsp;scan-кода&nbsp;стрелки),&nbsp;а&nbsp;для&nbsp;прочих<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;клавиш&nbsp;``cmd``&nbsp;—&nbsp;строковый&nbsp;код&nbsp;символа&nbsp;в&nbsp;нижнем&nbsp;регистре&nbsp;и<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;``direction&nbsp;is&nbsp;None``.</span></dd></dl>
+ <dl><dt><a name="-render_frame"><strong>render_frame</strong></a>(grid, cow, wolf, path, visited, map_id: int, status: str) -&gt; None</dt><dd><span class="code">Перерисовывает&nbsp;игровой&nbsp;экран&nbsp;с&nbsp;позиции&nbsp;``(1,&nbsp;1)``&nbsp;без&nbsp;мерцания.<br>
+&nbsp;<br>
+Собирает&nbsp;весь&nbsp;кадр&nbsp;(заголовок,&nbsp;статус,&nbsp;телеметрию&nbsp;A*,&nbsp;символьную&nbsp;сетку&nbsp;и<br>
+легенду&nbsp;управления)&nbsp;в&nbsp;единый&nbsp;строковый&nbsp;буфер&nbsp;с&nbsp;префиксом&nbsp;``\033[H``&nbsp;и<br>
+выводит&nbsp;его&nbsp;за&nbsp;один&nbsp;вызов&nbsp;``sys.stdout.write()``&nbsp;с&nbsp;``flush()``.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;grid&nbsp;(list[list[int]]):&nbsp;Двумерная&nbsp;матрица&nbsp;сетки&nbsp;``grid[y][x]``.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;cow&nbsp;(tuple[int,&nbsp;int]):&nbsp;Текущие&nbsp;координаты&nbsp;игрока&nbsp;(Коровы&nbsp;``P``).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;wolf&nbsp;(tuple[int,&nbsp;int]):&nbsp;Текущие&nbsp;координаты&nbsp;агента&nbsp;(Волка&nbsp;``M``).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;path&nbsp;(list[tuple[int,&nbsp;int]]&nbsp;|&nbsp;None):&nbsp;Кратчайший&nbsp;маршрут&nbsp;от&nbsp;Волка&nbsp;к<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Корове&nbsp;или&nbsp;``None``,&nbsp;если&nbsp;путь&nbsp;отсутствует.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;visited&nbsp;(set[tuple[int,&nbsp;int]]):&nbsp;Множество&nbsp;узлов,&nbsp;проверенных&nbsp;A*.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;map_id&nbsp;(int):&nbsp;Номер&nbsp;текущей&nbsp;карты&nbsp;(``1..4``).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;status&nbsp;(str):&nbsp;Текстовая&nbsp;строка&nbsp;текущего&nbsp;статуса&nbsp;игры.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;None</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>ARROWS</strong> = {b'H': (0, -1), b'K': (-1, 0), b'M': (1, 0), b'P': (0, 1)}<br>
+<strong>BEEP_DURATION_MS</strong> = 250<br>
+<strong>BEEP_FREQ_HZ</strong> = 220<br>
+<strong>DIRS</strong> = {'a': (-1, 0), 'd': (1, 0), 's': (0, 1), 'w': (0, -1)}<br>
+<strong>HAS_SOUND</strong> = True</td></tr></table>
+</body></html>

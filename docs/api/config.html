@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module config</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">config</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:c%3A%5Cprojects%5Calgo%5Cconfig.py">c:\projects\algo\config.py</a></td></tr></table>
+    <p><span class="code">Конфигурация,&nbsp;константы&nbsp;управления&nbsp;и&nbsp;параметры&nbsp;симуляции.<br>
+&nbsp;<br>
+Модуль&nbsp;централизует&nbsp;настройки&nbsp;клавиатурного&nbsp;управления,&nbsp;метаданные&nbsp;эталонных<br>
+карт,&nbsp;тайминги&nbsp;игрового&nbsp;цикла,&nbsp;число&nbsp;повторов&nbsp;бенчмарка&nbsp;и&nbsp;параметры&nbsp;звукового<br>
+оповещения.&nbsp;Не&nbsp;содержит&nbsp;внешней&nbsp;бизнес-логики&nbsp;и&nbsp;работает&nbsp;исключительно&nbsp;на<br>
+стандартной&nbsp;библиотеке&nbsp;Python.<br>
+&nbsp;<br>
+Attributes:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;HAS_SOUND&nbsp;(bool):&nbsp;Флаг&nbsp;доступности&nbsp;модуля&nbsp;``winsound``&nbsp;в&nbsp;текущей&nbsp;ОС.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;DIRS&nbsp;(dict[str,&nbsp;tuple[int,&nbsp;int]]):&nbsp;Отображение&nbsp;клавиш&nbsp;WASD&nbsp;в&nbsp;векторы&nbsp;сдвига&nbsp;``(dx,&nbsp;dy)``.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ARROWS&nbsp;(dict[bytes,&nbsp;tuple[int,&nbsp;int]]):&nbsp;Отображение&nbsp;scan-кодов&nbsp;стрелок&nbsp;``msvcrt``&nbsp;в&nbsp;``(dx,&nbsp;dy)``.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;MAP_NAMES&nbsp;(dict[int,&nbsp;str]):&nbsp;Описания&nbsp;эталонных&nbsp;тестовых&nbsp;карт&nbsp;с&nbsp;ключами&nbsp;``1..4``.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;WOLF_INTERVAL_SEC&nbsp;(float):&nbsp;Интервал&nbsp;шага&nbsp;автономного&nbsp;агента&nbsp;(Волка)&nbsp;в&nbsp;секундах.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FRAME_DELAY_SEC&nbsp;(float):&nbsp;Пауза&nbsp;между&nbsp;итерациями&nbsp;игрового&nbsp;цикла&nbsp;(~30&nbsp;FPS).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;BENCHMARK_REPEATS_MAP4&nbsp;(int):&nbsp;Число&nbsp;повторов&nbsp;замера&nbsp;на&nbsp;карте&nbsp;4&nbsp;для&nbsp;усреднения&nbsp;времени.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;BEEP_FREQ_HZ&nbsp;(int):&nbsp;Частота&nbsp;звукового&nbsp;сигнала&nbsp;поражения&nbsp;в&nbsp;герцах.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;BEEP_DURATION_MS&nbsp;(int):&nbsp;Длительность&nbsp;звукового&nbsp;сигнала&nbsp;поражения&nbsp;в&nbsp;миллисекундах.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="winsound.html">winsound</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>ARROWS</strong> = {b'H': (0, -1), b'K': (-1, 0), b'M': (1, 0), b'P': (0, 1)}<br>
+<strong>BEEP_DURATION_MS</strong> = 250<br>
+<strong>BEEP_FREQ_HZ</strong> = 220<br>
+<strong>BENCHMARK_REPEATS_MAP4</strong> = 300<br>
+<strong>DIRS</strong> = {'a': (-1, 0), 'd': (1, 0), 's': (0, 1), 'w': (0, -1)}<br>
+<strong>FRAME_DELAY_SEC</strong> = 0.03<br>
+<strong>HAS_SOUND</strong> = True<br>
+<strong>MAP_NAMES</strong> = {1: 'Извилистый лабиринт 17x17 (Recursive Backtracker)', 2: 'Открытое поле 15x15 с U-образной ловушкой', 3: 'Поле 15x15 с замурованным финишем (нет пути)', 4: 'Большое поле 35x35 (25% стен + змеевидный центр)'}<br>
+<strong>WOLF_INTERVAL_SEC</strong> = 1.2</td></tr></table>
+</body></html>

@@ -20,3 +20,9 @@
 ## Этап 4. Финальная верификация, ревью и коммит (выполнено)
 - [x] Прогнать полный набор тестов через `qwen4_check` (`python -m unittest discover -s tests -v`), `python -m py_compile` и `python main.py --benchmark-only`.
 - [x] Проверить `git diff` в чистом контексте по `SPEC.md`, обновить `PROGRESS.md` и закоммитить изменения.
+
+## Этап 5. Системы документирования и релиз `v1.0.0` (выполнено)
+- [x] Добавить/обновить подробные Google Style docstrings во всех 7 модулях (`config.py`, `maps.py`, `algorithms.py`, `benchmark.py`, `io_handler.py`, `game.py`, `main.py`).
+- [x] Настроить автогенерацию HTML-документации `pydoc` в `docs/api/` (`python docs/generate_docs.py`) и конфигурацию `mkdocs.yml`.
+- [x] Переписать `DOCS.md` (архитектура, контракты, формат карт, A* и `h * 1.001`, сборка документации) и добавить раздел «Документация» в `README.md`.
+- [x] Повторно прогнать `python -m unittest discover -s tests -v`, зафиксировать коммиты в `main` и создать аннотированный тег `v1.0.0`.
