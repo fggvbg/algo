@@ -1,4 +1,9 @@
-"""Ядро алгоритмов поиска кратчайшего пути на 4-связной сетке: A*, Dijkstra, BFS."""
+"""Ядро алгоритмов поиска кратчайшего пути на 4-связной сетке: A*, Dijkstra, BFS.
+
+Модуль полностью изолирован от консольного ввода-вывода и звука (зависит
+только от ``maps.py`` и стандартной библиотеки). Все функции поиска
+реализуют единый контракт возврата: ``(path, visited, elapsed_ms)``.
+"""
 
 import heapq
 import time
@@ -8,7 +13,18 @@ from maps import get_neighbors, is_walkable
 
 
 def reconstruct(parent: dict, goal: tuple) -> list:
-    """Восстанавливает кратчайший маршрут от старта до цели по словарю предков."""
+    """Восстанавливает кратчайший маршрут от старта до цели по словарю предков.
+
+    Args:
+        parent (dict[tuple[int, int], tuple[int, int]]): Словарь переходов
+            вида ``{узел: предок}``, сформированный в процессе поиска.
+        goal (tuple[int, int]): Целевая координата ``(x, y)``.
+
+    Returns:
+        list[tuple[int, int]]: Упорядоченный список координат от стартовой
+            клетки до ``goal`` включительно. Если ``goal`` отсутствует в
+            ``parent`` (например, ``start == goal``), возвращает ``[goal]``.
+    """
     path = [goal]
     while path[-1] in parent:
         path.append(parent[path[-1]])
@@ -17,7 +33,27 @@ def reconstruct(parent: dict, goal: tuple) -> list:
 
 
 def astar(grid, start: tuple, goal: tuple):
-    """Эвристический поиск A* с манхэттенским расстоянием и tie-breaking по h."""
+    """Выполняет эвристический поиск кратчайшего пути алгоритмом A*.
+
+    Использует двоичную кучу ``heapq``, допустимую манхэттенскую эвристику
+    ``h = |x - goal_x| + |y - goal_y|`` и вторичный ключ приоритета
+    ``h * 1.001`` для разрешения равенств (tie-breaking) в пользу узлов,
+    ближайших к цели.
+
+    Args:
+        grid (list[list[int]]): Двумерная матрица сетки ``grid[y][x]``.
+        start (tuple[int, int]): Стартовая позиция ``(x, y)``.
+        goal (tuple[int, int]): Целевая позиция ``(x, y)``.
+
+    Returns:
+        tuple[list[tuple[int, int]] | None, set[tuple[int, int]], float]:
+            Единый контракт ``(path, visited, elapsed_ms)``, где:
+            ``path`` — список координат кратчайшего пути от ``start`` до
+            ``goal`` или ``None``, если путь не найден / старт или цель
+            непроходимы;
+            ``visited`` — множество закрытых (обработанных) узлов;
+            ``elapsed_ms`` — время выполнения поиска в миллисекундах.
+    """
     t0 = time.perf_counter()
     if not is_walkable(grid, *start) or not is_walkable(grid, *goal):
         return None, set(), (time.perf_counter() - t0) * 1000.0
@@ -50,7 +86,22 @@ def astar(grid, start: tuple, goal: tuple):
 
 
 def dijkstra(grid, start: tuple, goal: tuple):
-    """Классический алгоритм Дейкстры на двоичной куче (без эвристики)."""
+    """Выполняет поиск кратчайшего пути алгоритмом Дейкстры без эвристики.
+
+    Использует двоичную кучу ``heapq`` с приоритетом по фактической стоимости
+    маршрута ``g(n)`` и монотонным счётчиком для детерминированного порядка.
+
+    Args:
+        grid (list[list[int]]): Двумерная матрица сетки ``grid[y][x]``.
+        start (tuple[int, int]): Стартовая позиция ``(x, y)``.
+        goal (tuple[int, int]): Целевая позиция ``(x, y)``.
+
+    Returns:
+        tuple[list[tuple[int, int]] | None, set[tuple[int, int]], float]:
+            Единый контракт ``(path, visited, elapsed_ms)``, где ``path`` —
+            кратчайший путь или ``None`` при недостижимости цели, ``visited`` —
+            множество обработанных узлов, ``elapsed_ms`` — время в мс.
+    """
     t0 = time.perf_counter()
     if not is_walkable(grid, *start) or not is_walkable(grid, *goal):
         return None, set(), (time.perf_counter() - t0) * 1000.0
@@ -82,7 +133,23 @@ def dijkstra(grid, start: tuple, goal: tuple):
 
 
 def bfs(grid, start: tuple, goal: tuple):
-    """Поиск в ширину (Breadth-First Search) на базе очереди deque."""
+    """Выполняет послойный поиск кратчайшего пути в ширину (BFS).
+
+    Использует двустороннюю очередь ``collections.deque`` на невзвешенной
+    4-связной сетке. Множество ``visited`` пополняется при постановке узла в
+    очередь.
+
+    Args:
+        grid (list[list[int]]): Двумерная матрица сетки ``grid[y][x]``.
+        start (tuple[int, int]): Стартовая позиция ``(x, y)``.
+        goal (tuple[int, int]): Целевая позиция ``(x, y)``.
+
+    Returns:
+        tuple[list[tuple[int, int]] | None, set[tuple[int, int]], float]:
+            Единый контракт ``(path, visited, elapsed_ms)``, где ``path`` —
+            кратчайший путь или ``None`` при недостижимости цели, ``visited`` —
+            множество посещённых узлов, ``elapsed_ms`` — время в мс.
+    """
     t0 = time.perf_counter()
     if not is_walkable(grid, *start) or not is_walkable(grid, *goal):
         return None, set(), (time.perf_counter() - t0) * 1000.0

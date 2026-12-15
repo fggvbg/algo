@@ -1,4 +1,9 @@
-"""Подсистема сравнительного бенчмаркинга алгоритмов A*, Dijkstra и BFS."""
+"""Подсистема сравнительного бенчмаркинга алгоритмов A*, Dijkstra и BFS.
+
+Модуль выполняет прогон всех трёх алгоритмов на эталонных картах ``1..4``,
+усредняет время на карте 4 по ``BENCHMARK_REPEATS_MAP4`` запускам и выводит
+сводные таблицы сравнения в консоль.
+"""
 
 from algorithms import astar, bfs, dijkstra
 from config import BENCHMARK_REPEATS_MAP4, MAP_NAMES
@@ -7,7 +12,18 @@ from maps import build_map
 
 
 def collect_benchmark_stats():
-    """Собирает метрики производительности всех трёх алгоритмов на картах 1..4."""
+    """Собирает метрики производительности алгоритмов A*, Dijkstra и BFS.
+
+    Выполняет по одному прогону на картах ``1..3`` и
+    ``BENCHMARK_REPEATS_MAP4`` прогонов на карте ``4`` для усреднения времени.
+
+    Returns:
+        dict[int, tuple[tuple[int, int], tuple[int, int], dict[str, tuple]]]:
+            Словарь вида ``{map_id: (start, goal, stats)}``, где ``stats`` —
+            словарь ``{algo_name: (path, visited, avg_ms)}`` для ``"A*"``,
+            ``"Dijkstra"`` и ``"BFS"``, соответствующий единому контракту
+            поиска ``(path, visited, elapsed_ms)``.
+    """
     results = {}
     for map_id in (1, 2, 3, 4):
         grid, start, goal = build_map(map_id)
@@ -27,7 +43,19 @@ def collect_benchmark_stats():
 
 
 def run_benchmark(wait_for_enter: bool = True) -> None:
-    """Запускает бенчмарк и выводит сравнительные таблицы в консоль."""
+    """Запускает сравнительный бенчмарк и печатает таблицы в консоль.
+
+    Для каждой из карт ``1..4`` выводит статус поиска, длину пути, число
+    исследованных узлов, процент сокращения узлов относительно BFS и
+    среднее время расчёта в миллисекундах.
+
+    Args:
+        wait_for_enter (bool): Если ``True``, ожидает нажатия ``Enter`` после
+            вывода всех таблиц перед переходом в игровой режим.
+
+    Returns:
+        None
+    """
     clear_screen()
     print("=== СРАВНЕНИЕ АЛГОРИТМОВ ПОИСКА ПУТИ (A*, DIJKSTRA, BFS) ===")
     all_results = collect_benchmark_stats()
