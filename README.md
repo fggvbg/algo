@@ -288,6 +288,7 @@ python -m unittest discover -s tests -v
 
 ## Документация
 
+- [Как устроен проект — простое объяснение к защите (HOW_IT_WORKS.md)](HOW_IT_WORKS.md) — устройство 7 модулей, 4 карт, алгоритмов BFS / Дейкстры / A*, игры и тестов простыми словами.
 - [Техническое руководство разработчика (DOCS.md)](DOCS.md) — архитектура модулей, контракты API, формат карт, математическая модель A\* и tie-breaking `h * 1.001`.
 - [Спецификация (SPEC.md)](SPEC.md), [План работ (PLAN.md)](PLAN.md), [Журнал прогресса (PROGRESS.md)](PROGRESS.md), [Сравнение стеков (docs/STACK_COMPARISON.md)](docs/STACK_COMPARISON.md).
 - [HTML-справочник API (`docs/api/`)](docs/api/algorithms.html) — автогенерируемая документация по исходному коду на базе встроенного `pydoc`.
