@@ -1,0 +1,22 @@
+# PROGRESS — Журнал состояния проекта `algo_lab`
+
+**Последнее обновление:** 2026-12-15  
+**Текущая ветка:** `main`  
+**Базовый коммит:** `15c0be4` (`chore: initial import from pathfinder_modular`)
+
+## Текущее состояние кодовой базы
+- Исходные модули (`main.py`, `config.py`, `maps.py`, `algorithms.py`, `io_handler.py`, `benchmark.py`, `game.py`, `README.md`) импортированы и зафиксированы в Git без модификации логики.
+- **Автотесты (`tests/`):** реализованы по TDD на стандартном `unittest` (`22` теста во всех 7 модулях `tests/test_*.py`), все проходят автономно.
+- **`.gitignore`:** добавлен (`__pycache__/`, IDE, Unity, логи).
+- **Проектные документы:** обновлены `SPEC.md`, `PLAN.md`, `PROGRESS.md`; актуальное ТЗ скопировано в `docs/ТЗ_Поиск_пути_A_star_ГОСТ_34_602_2020-v2.docx`.
+
+## Сделано в текущей сессии
+1. Через `qwen4_explore` изучены все 7 Python-модулей (`main.py`, `config.py`, `maps.py`, `algorithms.py`, `io_handler.py`, `benchmark.py`, `game.py`) и составлен полный реестр функций.
+2. Выполнена сверка с GitHub `fggvbg/algo` (`main` / `v0.1.0` и `TZ`): локальный код полностью актуален (в `game.py` уже присутствует `play_beep()` при набегании на волка), добавлен `.gitignore`.
+3. Обновлён `C:\Users\baran\Downloads\ТЗ_Поиск_пути_A_star_ГОСТ_34_602_2020-v2.docx` и его копия в `docs/`: добавлены требования `Ф-14`/`FR-014` и `NFR-009` по модульному тестированию на `unittest` и описание `tests/`.
+4. По TDD создан набор unit-тестов в `tests/` (минимум 1 тест на каждую функцию проекта, с `unittest.mock.patch` для `msvcrt`, `winsound`, `sys.stdout` и игрового цикла).
+5. Через `qwen4_draft` внесены минимальные фиксы в `maps.py` (валидация `map_id`) и `game.py` (пропуск `astar()` при `game_over` и сброс `last_dir` при рестарте/смене карты).
+6. Проверены `python -m unittest discover -s tests -v` (через `qwen4_check`, `22` теста — `OK`), `python -m py_compile`, `python main.py --benchmark-only` и `git diff`.
+
+## Следующие шаги
+- Проект готов к сдаче и приёмке по сценариям раздела 7.2 ТЗ.

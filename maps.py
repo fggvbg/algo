@@ -5,6 +5,8 @@ import random
 
 def build_map(map_id: int):
     """Создаёт карту по идентификатору (1..4) и возвращает (grid, start, goal)."""
+    if isinstance(map_id, bool) or map_id not in (1, 2, 3, 4):
+        raise ValueError(f"Неизвестный идентификатор карты: {map_id}")
     if map_id == 1:
         size = 17
         grid = [[1] * size for _ in range(size)]

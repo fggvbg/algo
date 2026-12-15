@@ -18,11 +18,14 @@ def play_game() -> None:
     status = "Убегай от Волка! Он бежит в реальном времени по A*."
     game_over = False
 
+    path, visited = None, set()
+
     clear_screen()
 
     while True:
         now = time.perf_counter()
-        path, visited, _ = astar(grid, wolf, cow)
+        if not game_over:
+            path, visited, _ = astar(grid, wolf, cow)
 
         # Движение волка в реальном времени по таймеру
         if not game_over and now >= next_wolf_move:
@@ -51,6 +54,7 @@ def play_game() -> None:
             if cmd in ("1", "2", "3", "4"):
                 map_id = int(cmd)
                 grid, cow, wolf = build_map(map_id)
+                last_dir = (1, 0)
                 game_over = False
                 next_wolf_move = time.perf_counter() + WOLF_INTERVAL_SEC
                 status = f"Загружена карта {map_id}."
@@ -58,6 +62,7 @@ def play_game() -> None:
                 continue
             if cmd == "r":
                 grid, cow, wolf = build_map(map_id)
+                last_dir = (1, 0)
                 game_over = False
                 next_wolf_move = time.perf_counter() + WOLF_INTERVAL_SEC
                 status = "Раунд перезапущен!"
