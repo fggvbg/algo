@@ -78,6 +78,9 @@ python main.py --help
 ├── io_handler.py    # init_console(), clear_screen(), play_beep(),
 │                    # poll_key(), render_frame()
 ├── game.py          # play_game(): цикл реального времени
+├── tests/           # 7 модулей автотестов на стандартном unittest
+│                    # (test_config, test_maps, test_algorithms,
+│                    #  test_io_handler, test_benchmark, test_game, test_main)
 ├── README.md
 └── .gitignore
 ```
@@ -234,8 +237,15 @@ python -m compileall -q config.py maps.py algorithms.py io_handler.py benchmark.
 python main.py --benchmark-only
 ```
 
+Прогон полного набора модульных тестов:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
 Критерии корректности:
 
+- все 22/22 модульных теста в `tests/` проходят автономно без ошибок;
 - длины путей A\*, Дейкстры и BFS совпадают на картах 1, 2 и 4 (48, 22, 64);
 - на карте 3 все алгоритмы завершаются со статусом «нет пути»;
 - сокращение числа узлов A\* относительно BFS на карте 4 не менее 80 %
@@ -258,9 +268,8 @@ python main.py --benchmark-only
   управляющие коды останутся в тексте.
 - Карта 3 специально не имеет пути — это проверка граничного состояния, а не
   ошибка.
-- В проекте нет сторонних зависимостей и автоматических unit-тестов;
-  проверка выполняется встроенным бенчмарком и сценариями из раздела
-  «Проверка и приёмка».
+- В проекте нет сторонних зависимостей; модульное тестирование реализовано
+  на стандартном `unittest` (22 теста в `tests/`).
 - Опциональный графический контур Unity (ветка `unity-project`) в поставку
   данной ветки `main` не входит.
   
