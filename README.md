@@ -41,29 +41,26 @@ Windows-модуль `msvcrt`; на Linux/macOS потребуется заме�
 
 ## Быстрый старт
 
-Главный способ запуска — одна универсальная команда. Она не требует Git и
-ручного скачивания файлов: сама загружает архив релиза `v0.1.0` с GitHub,
-распаковывает его во временную папку, запускает игру и удаляет временные файлы
-после выхода.
+Клонирование репозитория и запуск всех режимов из корня проекта:
 
 ```bash
-python -c "import urllib.request,zipfile,io,tempfile,os,subprocess,sys; d=tempfile.TemporaryDirectory(); zipfile.ZipFile(io.BytesIO(urllib.request.urlopen('https://github.com/fggvbg/algo/archive/refs/tags/v0.1.0.zip').read())).extractall(d.name); root=os.path.join(d.name,os.listdir(d.name)[0]); subprocess.run([sys.executable,'main.py'],cwd=root); d.cleanup()"
-```
+# 1. Клонирование репозитория
+git clone https://github.com/fggvbg/algo.git && cd algo
 
-Команда зафиксирована на релизе `v0.1.0`: она всегда скачивает именно эту
-версию, а не последнее состояние ветки `main`.
+# 2. Запуск всех 22 модульных (unit) тестов
+python -m unittest discover -s tests -v
 
-Команда запускает `main.py` без аргументов: сначала бенчмарк на четырёх картах
-(с ожиданием Enter), затем интерактивная игра. Нужны только Python 3.8+ и
-доступ в интернет; Git и `pip` не требуются.
+# 3. Полный запуск (сначала бенчмарк на 4 картах, затем игра)
+python main.py
 
-Если репозиторий уже скачан локально, из его корня доступны обычные команды:
-
-```bash
-python main.py              # бенчмарк, затем игра
+# 4. Запуск только бенчмарка
 python main.py --benchmark-only
+
+# 5. Запуск только интерактивной игры
 python main.py --play-only
-python main.py --help
+
+# 6. Проверка синтаксиса всех модулей и тестов
+python -m compileall -q config.py maps.py algorithms.py io_handler.py benchmark.py game.py main.py tests
 ```
 
 ## Структура проекта
@@ -166,6 +163,7 @@ python main.py --help
 | `python main.py --benchmark-only` | только бенчмарк, без ожидания и без игры |
 | `python main.py --play-only` | сразу игра, без стартового бенчмарка |
 | `python main.py --help` | справка по аргументам |
+| `python -m unittest discover -s tests -v` | запуск всех 22 модульных тестов (`unittest`) без ручного ввода |
 
 Если указаны оба флага, приоритет имеет `--benchmark-only`.
 
