@@ -1,0 +1,2 @@
+powershell: python docs/generate_docs.py
+powershell: start docs\api\algorithms.html
