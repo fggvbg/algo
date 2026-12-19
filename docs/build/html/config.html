@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>config — Настройки &#8212; документация Algo — поиск пути </title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
+    <script src="_static/documentation_options.js?v=7f32b0de"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=cd1d70c9"></script>
+    <link rel="index" title="Алфавитный указатель" href="genindex.html" />
+    <link rel="search" title="Поиск" href="search.html" />
+    <link rel="next" title="maps — Карты" href="maps.html" />
+    <link rel="prev" title="main — Запуск программы" href="main.html" />
+
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+
+
+
+
+
+  </head><body>
+
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+
+
+          <div class="body" role="main">
+
+  <section id="module-config">
+<span id="config"></span><h1>config — Настройки<a class="headerlink" href="#module-config" title="Ссылка на этот заголовок">¶</a></h1>
+<p>Конфигурация, константы управления и параметры симуляции.</p>
+<p>Модуль централизует настройки клавиатурного управления, метаданные эталонных
+карт, тайминги игрового цикла, число повторов бенчмарка и параметры звукового
+оповещения. Не содержит внешней бизнес-логики и работает исключительно на
+стандартной библиотеке Python.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="config.HAS_SOUND">
+<span class="sig-prename descclassname"><span class="pre">config.</span></span><span class="sig-name descname"><span class="pre">HAS_SOUND</span></span><a class="headerlink" href="#config.HAS_SOUND" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Флаг доступности модуля <code class="docutils literal notranslate"><span class="pre">winsound</span></code> в текущей ОС.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="config.DIRS">
+<span class="sig-prename descclassname"><span class="pre">config.</span></span><span class="sig-name descname"><span class="pre">DIRS</span></span><a class="headerlink" href="#config.DIRS" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Отображение клавиш WASD в векторы сдвига <code class="docutils literal notranslate"><span class="pre">(dx,</span> <span class="pre">dy)</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[str, tuple[int, int]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="config.ARROWS">
+<span class="sig-prename descclassname"><span class="pre">config.</span></span><span class="sig-name descname"><span class="pre">ARROWS</span></span><a class="headerlink" href="#config.ARROWS" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Отображение scan-кодов стрелок <code class="docutils literal notranslate"><span class="pre">msvcrt</span></code> в <code class="docutils literal notranslate"><span class="pre">(dx,</span> <span class="pre">dy)</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[bytes, tuple[int, int]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="config.MAP_NAMES">
+<span class="sig-prename descclassname"><span class="pre">config.</span></span><span class="sig-name descname"><span class="pre">MAP_NAMES</span></span><a class="headerlink" href="#config.MAP_NAMES" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Описания эталонных тестовых карт с ключами <code class="docutils literal notranslate"><span class="pre">1..4</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[int, str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="config.WOLF_INTERVAL_SEC">
+<span class="sig-prename descclassname"><span class="pre">config.</span></span><span class="sig-name descname"><span class="pre">WOLF_INTERVAL_SEC</span></span><a class="headerlink" href="#config.WOLF_INTERVAL_SEC" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Интервал шага автономного агента (Волка) в секундах.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="config.FRAME_DELAY_SEC">
+<span class="sig-prename descclassname"><span class="pre">config.</span></span><span class="sig-name descname"><span class="pre">FRAME_DELAY_SEC</span></span><a class="headerlink" href="#config.FRAME_DELAY_SEC" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Пауза между итерациями игрового цикла (~30 FPS).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="config.BENCHMARK_REPEATS_MAP4">
+<span class="sig-prename descclassname"><span class="pre">config.</span></span><span class="sig-name descname"><span class="pre">BENCHMARK_REPEATS_MAP4</span></span><a class="headerlink" href="#config.BENCHMARK_REPEATS_MAP4" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Число повторов замера на карте 4 для усреднения времени.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="config.BEEP_FREQ_HZ">
+<span class="sig-prename descclassname"><span class="pre">config.</span></span><span class="sig-name descname"><span class="pre">BEEP_FREQ_HZ</span></span><a class="headerlink" href="#config.BEEP_FREQ_HZ" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Частота звукового сигнала поражения в герцах.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="config.BEEP_DURATION_MS">
+<span class="sig-prename descclassname"><span class="pre">config.</span></span><span class="sig-name descname"><span class="pre">BEEP_DURATION_MS</span></span><a class="headerlink" href="#config.BEEP_DURATION_MS" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Длительность звукового сигнала поражения в миллисекундах.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<section id="id1">
+<h2>Исходный код<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="sd">"""Конфигурация, константы управления и параметры симуляции.</span>
+<span class="linenos"> 2</span>
+<span class="linenos"> 3</span><span class="sd">Модуль централизует настройки клавиатурного управления, метаданные эталонных</span>
+<span class="linenos"> 4</span><span class="sd">карт, тайминги игрового цикла, число повторов бенчмарка и параметры звукового</span>
+<span class="linenos"> 5</span><span class="sd">оповещения. Не содержит внешней бизнес-логики и работает исключительно на</span>
+<span class="linenos"> 6</span><span class="sd">стандартной библиотеке Python.</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="sd">Attributes:</span>
+<span class="linenos"> 9</span><span class="sd">    HAS_SOUND (bool): Флаг доступности модуля ``winsound`` в текущей ОС.</span>
+<span class="linenos">10</span><span class="sd">    DIRS (dict[str, tuple[int, int]]): Отображение клавиш WASD в векторы сдвига ``(dx, dy)``.</span>
+<span class="linenos">11</span><span class="sd">    ARROWS (dict[bytes, tuple[int, int]]): Отображение scan-кодов стрелок ``msvcrt`` в ``(dx, dy)``.</span>
+<span class="linenos">12</span><span class="sd">    MAP_NAMES (dict[int, str]): Описания эталонных тестовых карт с ключами ``1..4``.</span>
+<span class="linenos">13</span><span class="sd">    WOLF_INTERVAL_SEC (float): Интервал шага автономного агента (Волка) в секундах.</span>
+<span class="linenos">14</span><span class="sd">    FRAME_DELAY_SEC (float): Пауза между итерациями игрового цикла (~30 FPS).</span>
+<span class="linenos">15</span><span class="sd">    BENCHMARK_REPEATS_MAP4 (int): Число повторов замера на карте 4 для усреднения времени.</span>
+<span class="linenos">16</span><span class="sd">    BEEP_FREQ_HZ (int): Частота звукового сигнала поражения в герцах.</span>
+<span class="linenos">17</span><span class="sd">    BEEP_DURATION_MS (int): Длительность звукового сигнала поражения в миллисекундах.</span>
+<span class="linenos">18</span><span class="sd">"""</span>
+<span class="linenos">19</span>
+<span class="linenos">20</span><span class="k">try</span><span class="p">:</span>
+<span class="linenos">21</span>    <span class="kn">import</span><span class="w"> </span><span class="nn">winsound</span>  <span class="c1"># noqa: F401</span>
+<span class="linenos">22</span>    <span class="n">HAS_SOUND</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="linenos">23</span><span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+<span class="linenos">24</span>    <span class="n">HAS_SOUND</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="linenos">25</span>
+<span class="linenos">26</span><span class="c1"># Направления движения по клавишам WASD</span>
+<span class="linenos">27</span><span class="n">DIRS</span> <span class="o">=</span> <span class="p">{</span>
+<span class="linenos">28</span>    <span class="s2">"w"</span><span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span>
+<span class="linenos">29</span>    <span class="s2">"s"</span><span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+<span class="linenos">30</span>    <span class="s2">"a"</span><span class="p">:</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+<span class="linenos">31</span>    <span class="s2">"d"</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+<span class="linenos">32</span><span class="p">}</span>
+<span class="linenos">33</span>
+<span class="linenos">34</span><span class="c1"># Направления движения по стрелкам клавиатуры (коды msvcrt)</span>
+<span class="linenos">35</span><span class="n">ARROWS</span> <span class="o">=</span> <span class="p">{</span>
+<span class="linenos">36</span>    <span class="sa">b</span><span class="s2">"H"</span><span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span>
+<span class="linenos">37</span>    <span class="sa">b</span><span class="s2">"P"</span><span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+<span class="linenos">38</span>    <span class="sa">b</span><span class="s2">"K"</span><span class="p">:</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+<span class="linenos">39</span>    <span class="sa">b</span><span class="s2">"M"</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+<span class="linenos">40</span><span class="p">}</span>
+<span class="linenos">41</span>
+<span class="linenos">42</span><span class="c1"># Названия эталонных тестовых карт</span>
+<span class="linenos">43</span><span class="n">MAP_NAMES</span> <span class="o">=</span> <span class="p">{</span>
+<span class="linenos">44</span>    <span class="mi">1</span><span class="p">:</span> <span class="s2">"Извилистый лабиринт 17x17 (Recursive Backtracker)"</span><span class="p">,</span>
+<span class="linenos">45</span>    <span class="mi">2</span><span class="p">:</span> <span class="s2">"Открытое поле 15x15 с U-образной ловушкой"</span><span class="p">,</span>
+<span class="linenos">46</span>    <span class="mi">3</span><span class="p">:</span> <span class="s2">"Поле 15x15 с замурованным финишем (нет пути)"</span><span class="p">,</span>
+<span class="linenos">47</span>    <span class="mi">4</span><span class="p">:</span> <span class="s2">"Большое поле 35x35 (25% стен + змеевидный центр)"</span><span class="p">,</span>
+<span class="linenos">48</span><span class="p">}</span>
+<span class="linenos">49</span>
+<span class="linenos">50</span><span class="c1"># Параметры игрового цикла</span>
+<span class="linenos">51</span><span class="n">WOLF_INTERVAL_SEC</span> <span class="o">=</span> <span class="mf">1.2</span>
+<span class="linenos">52</span><span class="n">FRAME_DELAY_SEC</span> <span class="o">=</span> <span class="mf">0.03</span>
+<span class="linenos">53</span><span class="n">BENCHMARK_REPEATS_MAP4</span> <span class="o">=</span> <span class="mi">300</span>
+<span class="linenos">54</span><span class="n">BEEP_FREQ_HZ</span> <span class="o">=</span> <span class="mi">220</span>
+<span class="linenos">55</span><span class="n">BEEP_DURATION_MS</span> <span class="o">=</span> <span class="mi">250</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+          </div>
+
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">Algo — поиск пути</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="main.html">main — Запуск программы</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">config — Настройки</a></li>
+<li class="toctree-l1"><a class="reference internal" href="maps.html">maps — Карты</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algorithms.html">algorithms — Поиск пути</a></li>
+<li class="toctree-l1"><a class="reference internal" href="benchmark.html">benchmark — Сравнение алгоритмов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="io_handler.html">io_handler — Консольный ввод и вывод</a></li>
+<li class="toctree-l1"><a class="reference internal" href="game.html">game — Игровой цикл</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="main.html" title="предыдущая глава">main — Запуск программы</a></li>
+      <li>Next: <a href="maps.html" title="следующая глава">maps — Карты</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+
+
+
+      <a href="_sources/config.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+
+
+
+  </body>
+</html>

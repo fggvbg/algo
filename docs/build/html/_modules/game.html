@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>game &#8212; документация Algo — поиск пути </title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=27fed22d" />
+    <script src="../_static/documentation_options.js?v=7f32b0de"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/translations.js?v=cd1d70c9"></script>
+    <link rel="index" title="Алфавитный указатель" href="../genindex.html" />
+    <link rel="search" title="Поиск" href="../search.html" />
+
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+
+
+
+
+
+  </head><body>
+
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+
+
+          <div class="body" role="main">
+
+  <h1>Исходный код game</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Интерактивный игровой цикл преследования в реальном времени с динамическими стенами.</span>
+
+<span class="sd">Модуль реализует симуляцию «Корова (P) против Волка (M)», где автономный агент</span>
+<span class="sd">преследует игрока по кратчайшему маршруту A* с шагом раз в ``WOLF_INTERVAL_SEC``,</span>
+<span class="sd">а игрок может перемещаться и динамически устанавливать/ломать препятствия.</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">algorithms</span><span class="w"> </span><span class="kn">import</span> <span class="n">astar</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">benchmark</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_benchmark</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">config</span><span class="w"> </span><span class="kn">import</span> <span class="n">FRAME_DELAY_SEC</span><span class="p">,</span> <span class="n">WOLF_INTERVAL_SEC</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">io_handler</span><span class="w"> </span><span class="kn">import</span> <span class="n">clear_screen</span><span class="p">,</span> <span class="n">play_beep</span><span class="p">,</span> <span class="n">poll_key</span><span class="p">,</span> <span class="n">render_frame</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">maps</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_map</span><span class="p">,</span> <span class="n">is_walkable</span>
+
+
+<div class="viewcode-block" id="play_game">
+<a class="viewcode-back" href="../game.html#game.play_game">[документация]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">play_game</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Запускает основной игровой цикл симуляции «Корова (P) vs Волк (M)».</span>
+
+<span class="sd">    На каждой итерации цикла (период ``FRAME_DELAY_SEC``):</span>
+<span class="sd">        * пока раунд не завершён (``not game_over``), пересчитывает маршрут</span>
+<span class="sd">          ``astar(grid, wolf, cow)``;</span>
+<span class="sd">        * по таймеру ``WOLF_INTERVAL_SEC`` перемещает Волка на ``path[1]``,</span>
+<span class="sd">          обрабатывая поимку Коровы или полную изоляцию («Волк замурован»);</span>
+<span class="sd">        * отрисовывает кадр через ``render_frame()``;</span>
+<span class="sd">        * опрашивает клавиатуру через ``poll_key()``: движение (``WASD``/стрелки),</span>
+<span class="sd">          переключение динамической стены (``F`` с защитой рамки и клетки Волка),</span>
+<span class="sd">          выбор карты (``1..4``), вызов бенчмарка (``B``), рестарт (``R``) и</span>
+<span class="sd">          выход (``Q``).</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        None</span>
+<span class="sd">    """</span>
+    <span class="n">map_id</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">grid</span><span class="p">,</span> <span class="n">cow</span><span class="p">,</span> <span class="n">wolf</span> <span class="o">=</span> <span class="n">build_map</span><span class="p">(</span><span class="n">map_id</span><span class="p">)</span>
+    <span class="n">last_dir</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">next_wolf_move</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">+</span> <span class="n">WOLF_INTERVAL_SEC</span>
+    <span class="n">status</span> <span class="o">=</span> <span class="s2">"Убегай от Волка! Он бежит в реальном времени по A*."</span>
+    <span class="n">game_over</span> <span class="o">=</span> <span class="kc">False</span>
+
+    <span class="n">path</span><span class="p">,</span> <span class="n">visited</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">set</span><span class="p">()</span>
+
+    <span class="n">clear_screen</span><span class="p">()</span>
+
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">now</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">game_over</span><span class="p">:</span>
+            <span class="n">path</span><span class="p">,</span> <span class="n">visited</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">astar</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">wolf</span><span class="p">,</span> <span class="n">cow</span><span class="p">)</span>
+
+        <span class="c1"># Движение волка в реальном времени по таймеру</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">game_over</span> <span class="ow">and</span> <span class="n">now</span> <span class="o">&gt;=</span> <span class="n">next_wolf_move</span><span class="p">:</span>
+            <span class="n">next_wolf_move</span> <span class="o">=</span> <span class="n">now</span> <span class="o">+</span> <span class="n">WOLF_INTERVAL_SEC</span>
+            <span class="k">if</span> <span class="n">path</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="n">wolf</span> <span class="o">=</span> <span class="n">path</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">wolf</span> <span class="o">==</span> <span class="n">cow</span><span class="p">:</span>
+                    <span class="n">game_over</span> <span class="o">=</span> <span class="kc">True</span>
+                    <span class="n">status</span> <span class="o">=</span> <span class="s2">"ПОРАЖЕНИЕ! Волк догнал корову. Жми R для рестарта или Q для выхода."</span>
+                    <span class="n">play_beep</span><span class="p">()</span>
+            <span class="k">elif</span> <span class="ow">not</span> <span class="n">path</span><span class="p">:</span>
+                <span class="n">status</span> <span class="o">=</span> <span class="s2">"Путь не найден! Волк замурован."</span>
+
+        <span class="n">render_frame</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">cow</span><span class="p">,</span> <span class="n">wolf</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">visited</span><span class="p">,</span> <span class="n">map_id</span><span class="p">,</span> <span class="n">status</span><span class="p">)</span>
+
+        <span class="n">cmd</span><span class="p">,</span> <span class="n">direction</span> <span class="o">=</span> <span class="n">poll_key</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">cmd</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">cmd</span> <span class="o">==</span> <span class="s2">"q"</span><span class="p">:</span>
+                <span class="n">clear_screen</span><span class="p">()</span>
+                <span class="k">break</span>
+            <span class="k">if</span> <span class="n">cmd</span> <span class="o">==</span> <span class="s2">"b"</span><span class="p">:</span>
+                <span class="n">run_benchmark</span><span class="p">()</span>
+                <span class="n">clear_screen</span><span class="p">()</span>
+                <span class="n">next_wolf_move</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">+</span> <span class="n">WOLF_INTERVAL_SEC</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="n">cmd</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"1"</span><span class="p">,</span> <span class="s2">"2"</span><span class="p">,</span> <span class="s2">"3"</span><span class="p">,</span> <span class="s2">"4"</span><span class="p">):</span>
+                <span class="n">map_id</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">cmd</span><span class="p">)</span>
+                <span class="n">grid</span><span class="p">,</span> <span class="n">cow</span><span class="p">,</span> <span class="n">wolf</span> <span class="o">=</span> <span class="n">build_map</span><span class="p">(</span><span class="n">map_id</span><span class="p">)</span>
+                <span class="n">last_dir</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+                <span class="n">game_over</span> <span class="o">=</span> <span class="kc">False</span>
+                <span class="n">next_wolf_move</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">+</span> <span class="n">WOLF_INTERVAL_SEC</span>
+                <span class="n">status</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Загружена карта </span><span class="si">{</span><span class="n">map_id</span><span class="si">}</span><span class="s2">."</span>
+                <span class="n">clear_screen</span><span class="p">()</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="n">cmd</span> <span class="o">==</span> <span class="s2">"r"</span><span class="p">:</span>
+                <span class="n">grid</span><span class="p">,</span> <span class="n">cow</span><span class="p">,</span> <span class="n">wolf</span> <span class="o">=</span> <span class="n">build_map</span><span class="p">(</span><span class="n">map_id</span><span class="p">)</span>
+                <span class="n">last_dir</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+                <span class="n">game_over</span> <span class="o">=</span> <span class="kc">False</span>
+                <span class="n">next_wolf_move</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">+</span> <span class="n">WOLF_INTERVAL_SEC</span>
+                <span class="n">status</span> <span class="o">=</span> <span class="s2">"Раунд перезапущен!"</span>
+                <span class="n">clear_screen</span><span class="p">()</span>
+                <span class="k">continue</span>
+
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">game_over</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">cmd</span> <span class="o">==</span> <span class="s2">"f"</span><span class="p">:</span>
+                    <span class="n">tx</span><span class="p">,</span> <span class="n">ty</span> <span class="o">=</span> <span class="n">cow</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">last_dir</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">cow</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">last_dir</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+                    <span class="k">if</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">tx</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">-</span> <span class="mi">1</span> <span class="ow">and</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">ty</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span> <span class="ow">and</span> <span class="p">(</span><span class="n">tx</span><span class="p">,</span> <span class="n">ty</span><span class="p">)</span> <span class="o">!=</span> <span class="n">wolf</span><span class="p">:</span>
+                        <span class="n">grid</span><span class="p">[</span><span class="n">ty</span><span class="p">][</span><span class="n">tx</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">grid</span><span class="p">[</span><span class="n">ty</span><span class="p">][</span><span class="n">tx</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="mi">1</span>
+                        <span class="n">status</span> <span class="o">=</span> <span class="p">(</span>
+                            <span class="s2">"Поставлена стена! Маршрут A* перестроен."</span>
+                            <span class="k">if</span> <span class="n">grid</span><span class="p">[</span><span class="n">ty</span><span class="p">][</span><span class="n">tx</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span>
+                            <span class="k">else</span> <span class="s2">"Стена сломана!"</span>
+                        <span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">status</span> <span class="o">=</span> <span class="s2">"Нельзя менять внешнюю границу или клетку с волком."</span>
+                <span class="k">elif</span> <span class="n">cmd</span> <span class="o">==</span> <span class="s2">"move"</span> <span class="ow">and</span> <span class="n">direction</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">dx</span><span class="p">,</span> <span class="n">dy</span> <span class="o">=</span> <span class="n">direction</span>
+                    <span class="n">last_dir</span> <span class="o">=</span> <span class="p">(</span><span class="n">dx</span><span class="p">,</span> <span class="n">dy</span><span class="p">)</span>
+                    <span class="n">nx</span><span class="p">,</span> <span class="n">ny</span> <span class="o">=</span> <span class="n">cow</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">dx</span><span class="p">,</span> <span class="n">cow</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">dy</span>
+                    <span class="k">if</span> <span class="n">is_walkable</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">nx</span><span class="p">,</span> <span class="n">ny</span><span class="p">):</span>
+                        <span class="n">cow</span> <span class="o">=</span> <span class="p">(</span><span class="n">nx</span><span class="p">,</span> <span class="n">ny</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="n">cow</span> <span class="o">==</span> <span class="n">wolf</span><span class="p">:</span>
+                            <span class="n">game_over</span> <span class="o">=</span> <span class="kc">True</span>
+                            <span class="n">status</span> <span class="o">=</span> <span class="s2">"ПОРАЖЕНИЕ! Ты набежал на волка. Жми R!"</span>
+                            <span class="n">play_beep</span><span class="p">()</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">status</span> <span class="o">=</span> <span class="s2">"Там стена!"</span>
+
+        <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">FRAME_DELAY_SEC</span><span class="p">)</span></div>
+
+</pre></div>
+
+          </div>
+
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../index.html">Algo — поиск пути</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../main.html">main — Запуск программы</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../config.html">config — Настройки</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../maps.html">maps — Карты</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algorithms.html">algorithms — Поиск пути</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../benchmark.html">benchmark — Сравнение алгоритмов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../io_handler.html">io_handler — Консольный ввод и вывод</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../game.html">game — Игровой цикл</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+  <li><a href="index.html">Код модуля</a><ul>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+
+
+    </div>
+
+
+
+
+  </body>
+</html>

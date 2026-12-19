@@ -8,6 +8,11 @@ import main
 
 
 class TestMain(unittest.TestCase):
+    def setUp(self):
+        for patcher in (patch("main.keyboard_mode"), patch("main.sys.stdin.isatty", return_value=True)):
+            self.addCleanup(patcher.stop)
+            patcher.start()
+
     def test_parse_args_default(self) -> None:
         with patch("sys.argv", ["main.py"]):
             args = main.parse_args()

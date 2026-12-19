@@ -13,7 +13,7 @@
 | `config.py` | Константы управления (`DIRS`, `ARROWS`), названия карт (`MAP_NAMES`), тайминги (`WOLF_INTERVAL_SEC`, `FRAME_DELAY_SEC`, `BENCHMARK_REPEATS_MAP4`), параметры звука (`HAS_SOUND`, `BEEP_*`) | `winsound` (опционально) |
 | `maps.py` | Детерминированный генератор 4 карт `build_map()`, проверка проходимости `is_walkable()`, генератор 4-связных соседей `get_neighbors()` | `random` |
 | `algorithms.py` | Изолированное ядро поиска пути: `astar()`, `dijkstra()`, `bfs()`, `reconstruct()` | `heapq`, `time`, `collections.deque`, `maps` |
-| `io_handler.py` | Платформозависимый ввод-вывод: `init_console()`, `clear_screen()`, `play_beep()`, `poll_key()`, буферизованный рендеринг `render_frame()` | `os`, `sys`, `msvcrt`, `winsound`, `config` |
+| `io_handler.py` | Платформозависимый ввод-вывод: `init_console()`, `keyboard_mode()`, `clear_screen()`, `play_beep()`, `poll_key()`, буферизованный рендеринг `render_frame()` | `os`, `sys`, `contextlib`, `select`, `termios`, `tty`, `msvcrt`, `winsound`, `config` |
 | `benchmark.py` | Сбор статистики `collect_benchmark_stats()` и печать сравнительных таблиц `run_benchmark()` | `algorithms`, `config`, `io_handler`, `maps` |
 | `game.py` | Интерактивный цикл реального времени `play_game()` («Корова P» vs «Волк M») с динамическими стенами | `time`, `algorithms`, `benchmark`, `config`, `io_handler`, `maps` |
 | `main.py` | Единая CLI-точка входа `parse_args()`, `main()` (`--benchmark-only`, `--play-only`) | `argparse`, `benchmark`, `game`, `io_handler` |
@@ -84,7 +84,7 @@ $$f(n) = g(n) + h(n), \quad h(n) = |x_n - x_{\text{goal}}| + |y_n - y_{\text{goa
 
 ## 5. Сборка и просмотр документации
 
-Основной справочник API собирает [Sphinx](README.md#документация) из исходников и настроек в `docs/sphinx/`. Готовая главная страница находится в `docs/build/html/index.html`.
+Основной справочник API собирает [Sphinx](README.md#документация) из исходников и настроек в `docs/sphinx/`. [Готовый справочник](docs/build/html/index.html) открывается без пересборки.
 
 ### 5.1. Автогенерация HTML-справочника API (`pydoc`, без сторонних пакетов)
 Встроенный в Python модуль `pydoc` формирует статические HTML-страницы для всех 7 модулей в папку `docs/api/`:
@@ -93,7 +93,7 @@ $$f(n) = g(n) + h(n), \quad h(n) = |x_n - x_{\text{goal}}| + |y_n - y_{\text{goa
 python docs/generate_docs.py
 ```
 
-После генерации откройте любой файл из `docs/api/` (например, `docs/api/algorithms.html`) в браузере.
+После генерации откройте любой файл из `docs/api/` (например, [algorithms.html](docs/api/algorithms.html)) в браузере.
 
 ### 5.2. Сборка портала документации (`MkDocs`)
 В корне проекта подготовлен файл `mkdocs.yml`, объединяющий `README.md`, `DOCS.md`, `SPEC.md`, `PLAN.md`, `PROGRESS.md` и `docs/STACK_COMPARISON.md`. При установленном `mkdocs` сборка и локальный предпросмотр выполняются стандартными командами:

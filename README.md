@@ -25,43 +25,66 @@
 - звуковое оповещение при поимке коровы (при наличии `winsound`);
 - CLI-режимы `--benchmark-only` и `--play-only`.
 
-## Требования
-
-| Параметр | Значение |
-|---|---|
-| ОС | Windows 10/11 (x64) — целевая платформа интерактивного режима |
-| Python | 3.8 или выше |
-| Сторонние пакеты | для игры и тестов не требуются, для сборки справочника нужен Sphinx |
-| Консоль | не менее 75 столбцов и 44 строк для карты 35×35 |
-
-Бенчмарк работает и в POSIX-системах. Интерактивное управление использует
-Windows-модуль `msvcrt`; на Linux/macOS потребуется заменить только слой
-`io_handler.py` (например, на `curses`/`termios`), не затрагивая алгоритмы и
-игровую логику.
-
 ## Быстрый старт
 
-Клонирование репозитория и запуск всех режимов из корня проекта:
+Для игры, бенчмарка и всех 97 тестов нужен Python 3.8+ без пакетов из
+`pip`. Для игры откройте обычный интерактивный терминал с поддержкой ANSI
+и UTF-8. Для большой карты рекомендуется окно от 90 столбцов и 44 строк.
 
-```bash
-# 1. Клонирование репозитория
-git clone https://github.com/fggvbg/algo.git && cd algo
+### Получение проекта
 
-# 2. Запуск всех модульных (unit) тестов
-python -m unittest discover -s tests -v
+В PowerShell 5.1, cmd, Linux или macOS выполните команды по одной
 
-# 3. Полный запуск (сначала бенчмарк на 4 картах, затем игра)
-python main.py
-
-# 4. Запуск только бенчмарка
-python main.py --benchmark-only
-
-# 5. Запуск только интерактивной игры
-python main.py --play-only
-
-# 6. Проверка синтаксиса всех модулей и тестов
-python -m compileall -q config.py maps.py algorithms.py io_handler.py benchmark.py game.py main.py tests
+```text
+git clone https://github.com/fggvbg/algo.git
+cd algo
 ```
+
+Без Git скачайте [ZIP ветки main](https://github.com/fggvbg/algo/archive/refs/heads/main.zip),
+распакуйте архив целиком и откройте терминал в папке `algo-main`, где лежит
+`main.py`. В этом случае команды клонирования и `cd algo` пропустите.
+
+### Запуск из корня проекта
+
+В каждом блоке первая команда запускает игру (выход по `Q`), вторая —
+бенчмарк, третья — 97 тестов. Для бенчмарка с переходом в игру запустите
+`main.py` без флагов.
+
+**Windows PowerShell 5.1**
+
+```powershell
+python main.py --play-only
+python main.py --benchmark-only
+python -m unittest discover -s tests -v
+Start-Process "docs/build/html/index.html"
+```
+
+**Windows cmd**
+
+```bat
+python main.py --play-only
+python main.py --benchmark-only
+python -m unittest discover -s tests -v
+start "" "docs/build/html/index.html"
+```
+
+Если Windows не находит `python`, попробуйте `py -3`.
+
+**Linux и macOS**
+
+```sh
+python3 main.py --play-only
+python3 main.py --benchmark-only
+python3 -m unittest discover -s tests -v
+```
+
+Для открытия справочника в Linux выполните `xdg-open docs/build/html/index.html`,
+в macOS — `open docs/build/html/index.html`.
+
+На любой ОС можно открыть [готовый справочник Sphinx](docs/build/html/index.html)
+двойным щелчком по `index.html`. Интернет, Python и Sphinx для просмотра
+не нужны. Сохраните соседние папки и файлы. На GitHub ссылка показывает
+исходный HTML, для просмотра в браузере откройте локальную копию.
 
 ## Структура проекта
 
@@ -93,7 +116,7 @@ python -m compileall -q config.py maps.py algorithms.py io_handler.py benchmark.
 | `config.py` | `DIRS`, `ARROWS`, `MAP_NAMES`, `WOLF_INTERVAL_SEC`, `FRAME_DELAY_SEC`, `BENCHMARK_REPEATS_MAP4`, `BEEP_FREQ_HZ`, `BEEP_DURATION_MS`, `HAS_SOUND` | стандартная библиотека (`winsound` — опционально) |
 | `maps.py` | `build_map(map_id)`, `is_walkable(grid, x, y)`, `get_neighbors(grid, pos)` | `random` |
 | `algorithms.py` | `reconstruct(parent, goal)`, `astar()`, `dijkstra()`, `bfs()` | `heapq`, `time`, `collections`, `maps` |
-| `io_handler.py` | `init_console()`, `clear_screen()`, `play_beep()`, `poll_key()`, `render_frame()` | `os`, `sys`, `msvcrt`, `winsound`, `config` |
+| `io_handler.py` | `init_console()`, `keyboard_mode()`, `clear_screen()`, `play_beep()`, `poll_key()`, `render_frame()` | `os`, `sys`, `contextlib`, `select`, `termios`, `tty`, `msvcrt`, `winsound`, `config` |
 | `benchmark.py` | `collect_benchmark_stats()`, `run_benchmark(wait_for_enter=True)` | `algorithms`, `maps`, `config`, `io_handler` |
 | `game.py` | `play_game()` — игровой цикл, движение волка по A\*, стены, смена карт, рестарт, выход | `time`, `algorithms`, `maps`, `config`, `io_handler`, `benchmark` |
 | `main.py` | разбор CLI-аргументов, `init_console()`, запуск бенчмарка и/или игры | `argparse`, `io_handler`, `benchmark`, `game` |
@@ -149,8 +172,8 @@ python -m compileall -q config.py maps.py algorithms.py io_handler.py benchmark.
 | `R` | перезапустить текущий раунд на той же карте |
 | `Q` | выйти из игры |
 
-Управление рассчитано на латинскую раскладку. Стрелки обрабатываются через
-расширенные коды `msvcrt` (`H`, `P`, `K`, `M`). Клавиша `F` не позволяет
+Управление рассчитано на латинскую раскладку. В Windows стрелки читаются через
+`msvcrt`, в Linux и macOS — через escape-последовательности терминала. Клавиша `F` не позволяет
 изменять внешнюю рамку карты и клетку, занятую волком; при попытке выводится
 предупреждение в строке статуса. Если маршрут отсутствует, волк остаётся на
 месте, а статус сообщает: «Путь не найден! Волк замурован.»
@@ -256,11 +279,9 @@ python -m unittest discover -s tests -v
 
 ## Примечания и ограничения
 
-- Интерактивный ввод реализован через `msvcrt` и предназначен для Windows.
-  В Linux/macOS доступен бенчмарк; для игры потребуется адаптация
-  `io_handler.py`.
-- Для карты 35×35 увеличьте окно терминала (не менее 75 столбцов и 44 строк),
-  иначе строки будут переноситься. Рекомендуется Windows Terminal.
+- В Linux и macOS игра использует `termios`, `tty` и `select`. Ввод без
+  Enter действует на время игры. При выходе параметры терминала восстанавливаются.
+- Без модуля `winsound` поимка коровы не сопровождается звуком.
 - Отрисовка использует ANSI-последовательность `\033[H`; `init_console()`
   включает поддержку ANSI в `cmd.exe`. При перенаправлении вывода в файл
   управляющие коды останутся в тексте.
@@ -288,19 +309,21 @@ python -m unittest discover -s tests -v
 
 ## Документация
 
-Основной справочник API собирает **Sphinx** из docstrings всех семи модулей.
-Из корня проекта выполните в PowerShell
+[Готовый HTML-справочник](docs/build/html/index.html) входит в репозиторий.
+Ссылка «исходный код» у функции ведёт к её определению. Для `config`
+код приведён под описанием настроек.
 
-```powershell
-python -m pip install sphinx
+**Только для пересборки** установите зависимости из
+[requirements-docs.txt](requirements-docs.txt) и запустите Sphinx из корня проекта.
+В Linux и macOS замените `python` на `python3`.
+
+```sh
+python -m pip install -r requirements-docs.txt
 sphinx-build -W -b html docs/sphinx docs/build/html
-Start-Process .\docs\build\html\index.html
 ```
 
 Если `sphinx-build` отсутствует в PATH, используйте
 `python -m sphinx -W -b html docs/sphinx docs/build/html`.
-Откройте `docs/build/html/index.html` в браузере. Ссылка «исходный код»
-у функции ведёт к её определению. Для `config` код приведён под описанием настроек.
 
 - [Как устроен проект — простое объяснение к защите (HOW_IT_WORKS.md)](HOW_IT_WORKS.md) — устройство 7 модулей, 4 карт, алгоритмов BFS / Дейкстры / A*, игры и тестов простыми словами.
 - [Техническое руководство разработчика (DOCS.md)](DOCS.md) — архитектура модулей, контракты API, формат карт, математическая модель A\* и tie-breaking `h * 1.001`.

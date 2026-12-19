@@ -33,5 +33,8 @@ Desktop.ini
 .DS_Store
 *.log
 
-# Локальная сборка Sphinx
-/docs/build/
+# Публикуем автономный HTML, исключаем кэш и служебные данные Sphinx
+/docs/build/*
+!/docs/build/html/
+/docs/build/html/.doctrees/
+/docs/build/html/.buildinfo*

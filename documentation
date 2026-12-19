@@ -1,2 +1,3 @@
-powershell: python docs/generate_docs.py
-powershell: start docs\api\algorithms.html
+Готовая документация Sphinx — docs/build/html/index.html
+Дополнительная справка pydoc — docs/api/algorithms.html
+Инструкции по пересборке — README.md

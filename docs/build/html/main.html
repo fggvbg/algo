@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>main — Запуск программы &#8212; документация Algo — поиск пути </title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
+    <script src="_static/documentation_options.js?v=7f32b0de"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=cd1d70c9"></script>
+    <link rel="index" title="Алфавитный указатель" href="genindex.html" />
+    <link rel="search" title="Поиск" href="search.html" />
+    <link rel="next" title="config — Настройки" href="config.html" />
+    <link rel="prev" title="Поиск пути на сетке" href="index.html" />
+
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+
+
+
+
+
+  </head><body>
+
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+
+
+          <div class="body" role="main">
+
+  <section id="module-main">
+<span id="main"></span><h1>main — Запуск программы<a class="headerlink" href="#module-main" title="Ссылка на этот заголовок">¶</a></h1>
+<p>Единая точка входа в программный комплекс поиска пути A*.</p>
+<p>Модуль разбирает аргументы командной строки и запускает выбранный режим работы:
+сравнительный бенчмарк алгоритмов, интерактивную консольную симуляцию или оба
+режима последовательно.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="main.parse_args">
+<span class="sig-prename descclassname"><span class="pre">main.</span></span><span class="sig-name descname"><span class="pre">parse_args</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/main.html#parse_args"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#main.parse_args" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Разбирает аргументы командной строки приложения.</p>
+<p>Поддерживает флаги <code class="docutils literal notranslate"><span class="pre">--benchmark-only</span></code> и <code class="docutils literal notranslate"><span class="pre">--play-only</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p><dl class="simple">
+<dt>Объект с булевыми атрибутами <code class="docutils literal notranslate"><span class="pre">benchmark_only</span></code></dt><dd><p>и <code class="docutils literal notranslate"><span class="pre">play_only</span></code>.</p>
+</dd>
+</dl>
+</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>argparse.Namespace</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="main.main">
+<span class="sig-prename descclassname"><span class="pre">main.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/main.html#main"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#main.main" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Точка входа: инициализирует консоль и запускает бенчмарк и/или игру.</p>
+<dl class="simple">
+<dt>Последовательность работы:</dt><dd><ol class="arabic simple">
+<li><p>Активирует поддержку ANSI-последовательностей через <code class="docutils literal notranslate"><span class="pre">init_console()</span></code>.</p></li>
+<li><p>При <code class="docutils literal notranslate"><span class="pre">--benchmark-only</span></code> выполняет <code class="docutils literal notranslate"><span class="pre">run_benchmark(wait_for_enter=False)</span></code> и завершается.</p></li>
+<li><p>Если не указан <code class="docutils literal notranslate"><span class="pre">--play-only</span></code>, запускает <code class="docutils literal notranslate"><span class="pre">run_benchmark(wait_for_enter=True)</span></code>.</p></li>
+<li><p>Запускает интерактивную симуляцию <code class="docutils literal notranslate"><span class="pre">play_game()</span></code>.</p></li>
+</ol>
+</dd>
+</dl>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+          </div>
+
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">Algo — поиск пути</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">main — Запуск программы</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">config — Настройки</a></li>
+<li class="toctree-l1"><a class="reference internal" href="maps.html">maps — Карты</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algorithms.html">algorithms — Поиск пути</a></li>
+<li class="toctree-l1"><a class="reference internal" href="benchmark.html">benchmark — Сравнение алгоритмов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="io_handler.html">io_handler — Консольный ввод и вывод</a></li>
+<li class="toctree-l1"><a class="reference internal" href="game.html">game — Игровой цикл</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="index.html" title="предыдущая глава">Поиск пути на сетке</a></li>
+      <li>Next: <a href="config.html" title="следующая глава">config — Настройки</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+
+
+
+      <a href="_sources/main.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+
+
+
+  </body>
+</html>

@@ -8,7 +8,7 @@
 <table class="heading">
 <tr class="heading-text decor">
 <td class="title">&nbsp;<br><strong class="title">io_handler</strong></td>
-<td class="extra"><a href=".">index</a><br><a href="file:c%3A%5Cprojects%5Calgo%5Cio_handler.py">c:\projects\algo\io_handler.py</a></td></tr></table>
+<td class="extra"><a href="../build/html/index.html">index</a><br><a href="../../io_handler.py">io_handler.py</a></td></tr></table>
     <p><span class="code">Слой&nbsp;консольного&nbsp;ввода-вывода,&nbsp;буферизованной&nbsp;отрисовки&nbsp;и&nbsp;звукового&nbsp;оповещения.<br>
 &nbsp;<br>
 Модуль&nbsp;изолирует&nbsp;все&nbsp;платформозависимые&nbsp;вызовы&nbsp;(``msvcrt``,&nbsp;``winsound``,<br>
@@ -21,30 +21,22 @@
 <td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
     
 <tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
-<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="msvcrt.html">msvcrt</a><br>
-</td><td class="multicolumn"><a href="os.html">os</a><br>
-</td><td class="multicolumn"><a href="sys.html">sys</a><br>
-</td><td class="multicolumn"><a href="winsound.html">winsound</a><br>
+<td class="singlecolumn"><table><tr><td class="multicolumn">msvcrt<br>
+</td><td class="multicolumn">os<br>
+</td><td class="multicolumn">sys<br>
+</td><td class="multicolumn">winsound<br>
 </td></tr></table></td></tr></table><p>
 <table class="section">
 <tr class="decor functions-decor heading-text">
 <td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
     
 <tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
-<td class="singlecolumn"><dl><dt><a name="-clear_screen"><strong>clear_screen</strong></a>() -&gt; None</dt><dd><span class="code">Выполняет&nbsp;полную&nbsp;очистку&nbsp;экрана&nbsp;консоли.<br>
+<td class="singlecolumn"><dl><dt><a name="-clear_screen"><strong>clear_screen</strong></a>() -&gt; None</dt><dd><span class="code">Очищает&nbsp;терминал,&nbsp;пропуская&nbsp;перенаправленный&nbsp;вывод.</span></dd></dl>
+ <dl><dt><a name="-init_console"><strong>init_console</strong></a>() -&gt; None</dt><dd><span class="code">Настраивает&nbsp;вывод&nbsp;UTF-8&nbsp;и&nbsp;включает&nbsp;ANSI&nbsp;в&nbsp;консоли&nbsp;Windows.</span></dd></dl>
+ <dl><dt><a name="-keyboard_mode"><strong>keyboard_mode</strong></a>()</dt><dd><span class="code">Включает&nbsp;посимвольный&nbsp;ввод&nbsp;на&nbsp;POSIX&nbsp;до&nbsp;выхода&nbsp;из&nbsp;игрового&nbsp;цикла.<br>
 &nbsp;<br>
-Использует&nbsp;команду&nbsp;``cls``&nbsp;в&nbsp;Windows&nbsp;(``os.name&nbsp;==&nbsp;"nt"``)&nbsp;и&nbsp;``clear``<br>
-в&nbsp;POSIX-системах.<br>
-&nbsp;<br>
-Returns:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;None</span></dd></dl>
- <dl><dt><a name="-init_console"><strong>init_console</strong></a>() -&gt; None</dt><dd><span class="code">Активирует&nbsp;поддержку&nbsp;ANSI-последовательностей&nbsp;в&nbsp;консоли&nbsp;Windows.<br>
-&nbsp;<br>
-Выполняет&nbsp;``os.system("")``,&nbsp;что&nbsp;переводит&nbsp;``cmd.exe``&nbsp;в&nbsp;режим&nbsp;обработки<br>
-виртуального&nbsp;терминала&nbsp;для&nbsp;корректной&nbsp;работы&nbsp;``\033[H``.<br>
-&nbsp;<br>
-Returns:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;None</span></dd></dl>
+Восстанавливает&nbsp;параметры&nbsp;терминала&nbsp;и&nbsp;при&nbsp;прерывании&nbsp;игры&nbsp;через&nbsp;Ctrl+C.<br>
+В&nbsp;Windows&nbsp;чтение&nbsp;через&nbsp;``msvcrt``&nbsp;не&nbsp;требует&nbsp;перенастройки&nbsp;терминала.</span></dd></dl>
  <dl><dt><a name="-play_beep"><strong>play_beep</strong></a>() -&gt; None</dt><dd><span class="code">Воспроизводит&nbsp;звуковой&nbsp;сигнал&nbsp;поражения&nbsp;при&nbsp;доступности&nbsp;``winsound``.<br>
 &nbsp;<br>
 Если&nbsp;``HAS_SOUND&nbsp;==&nbsp;False``&nbsp;(например,&nbsp;вне&nbsp;Windows),&nbsp;завершается&nbsp;без<br>
@@ -54,10 +46,9 @@ Returns:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;None</span></dd></dl>
  <dl><dt><a name="-poll_key"><strong>poll_key</strong></a>()</dt><dd><span class="code">Выполняет&nbsp;неблокирующее&nbsp;чтение&nbsp;нажатой&nbsp;клавиши&nbsp;клавиатуры.<br>
 &nbsp;<br>
-Поддерживает&nbsp;клавиши&nbsp;``WASD``,&nbsp;стрелки&nbsp;(``msvcrt``&nbsp;extended&nbsp;codes<br>
-``\x00``&nbsp;/&nbsp;``\xe0``)&nbsp;и&nbsp;одиночные&nbsp;символьные&nbsp;команды&nbsp;(``F``,&nbsp;``1..4``,<br>
-``B``,&nbsp;``R``,&nbsp;``Q``).&nbsp;Вне&nbsp;Windows&nbsp;или&nbsp;при&nbsp;пустом&nbsp;буфере&nbsp;возвращает<br>
-``(None,&nbsp;None)``.<br>
+В&nbsp;Windows&nbsp;читает&nbsp;коды&nbsp;``msvcrt``,&nbsp;в&nbsp;Linux&nbsp;и&nbsp;macOS&nbsp;—&nbsp;байты&nbsp;терминала<br>
+в&nbsp;режиме&nbsp;``<a href="#-keyboard_mode">keyboard_mode</a>()``.&nbsp;Поддерживает&nbsp;WASD,&nbsp;стрелки&nbsp;и&nbsp;команды&nbsp;игры.<br>
+При&nbsp;пустом&nbsp;буфере&nbsp;возвращает&nbsp;``(None,&nbsp;None)``.<br>
 &nbsp;<br>
 Returns:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;tuple[str&nbsp;|&nbsp;None,&nbsp;tuple[int,&nbsp;int]&nbsp;|&nbsp;None]:&nbsp;Пара&nbsp;``(cmd,&nbsp;direction)``,<br>

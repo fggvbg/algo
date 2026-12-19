@@ -10,19 +10,24 @@ import io_handler
 
 class TestIOHandler(unittest.TestCase):
     def test_init_console_enables_ansi(self) -> None:
-        with patch("io_handler.os.system") as mock_system:
+        with patch("io_handler.os.name", "nt"), patch("io_handler.os.system") as system, patch(
+            "io_handler.sys.stdout"
+        ) as output, patch("io_handler.sys.stderr"):
             io_handler.init_console()
-            mock_system.assert_called_once_with("")
+            system.assert_called_once_with("")
+            output.reconfigure.assert_called_once_with(encoding="utf-8")
 
     def test_clear_screen_windows(self) -> None:
-        with patch("io_handler.os.name", "nt"), patch("io_handler.os.system") as mock_system:
+        with patch("io_handler.os.name", "nt"), patch("io_handler.os.system") as system, patch(
+            "io_handler.sys.stdout.isatty", return_value=True
+        ):
             io_handler.clear_screen()
-            mock_system.assert_called_once_with("cls")
+            system.assert_called_once_with("cls")
 
     def test_clear_screen_posix(self) -> None:
-        with patch("io_handler.os.name", "posix"), patch("io_handler.os.system") as mock_system:
+        with patch("io_handler.os.name", "posix"), patch("io_handler.sys.stdout") as output:
             io_handler.clear_screen()
-            mock_system.assert_called_once_with("clear")
+            output.write.assert_called_once_with("\033[2J\033[H")
 
     def test_play_beep_enabled(self) -> None:
         fake_winsound = SimpleNamespace(Beep=MagicMock())
@@ -43,8 +48,12 @@ class TestIOHandler(unittest.TestCase):
             fake_winsound.Beep.assert_not_called()
 
     def test_poll_key_no_msvcrt(self) -> None:
-        with patch("io_handler.msvcrt", None):
-            self.assertEqual(io_handler.poll_key(), (None, None))
+        with patch("io_handler.msvcrt", None), patch("io_handler.os.name", "posix"), patch(
+            "io_handler.sys.stdin"
+        ), patch("io_handler.select", return_value=([0], [], [])), patch(
+            "io_handler.os.read", side_effect=[b"\x1b", b"[", b"A"]
+        ):
+            self.assertEqual(io_handler.poll_key(), ("move", (0, -1)))
 
     def test_poll_key_idle(self) -> None:
         idle_msvcrt = SimpleNamespace(kbhit=lambda: False)

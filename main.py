@@ -6,10 +6,11 @@
 """
 
 import argparse
+import sys
 
 from benchmark import run_benchmark
 from game import play_game
-from io_handler import init_console
+from io_handler import init_console, keyboard_mode
 
 
 def parse_args():
@@ -49,17 +50,21 @@ def main() -> None:
     Returns:
         None
     """
-    args = parse_args()
     init_console()
+    args = parse_args()
 
     if args.benchmark_only:
         run_benchmark(wait_for_enter=False)
         return
 
+    if not sys.stdin.isatty():
+        raise SystemExit("Для игры откройте терминал или укажите --benchmark-only.")
+
     if not args.play_only:
         run_benchmark(wait_for_enter=True)
 
-    play_game()
+    with keyboard_mode():
+        play_game()
 
 
 if __name__ == "__main__":

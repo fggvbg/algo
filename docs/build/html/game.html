@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>game — Игровой цикл &#8212; документация Algo — поиск пути </title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
+    <script src="_static/documentation_options.js?v=7f32b0de"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=cd1d70c9"></script>
+    <link rel="index" title="Алфавитный указатель" href="genindex.html" />
+    <link rel="search" title="Поиск" href="search.html" />
+    <link rel="prev" title="io_handler — Консольный ввод и вывод" href="io_handler.html" />
+
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+
+
+
+
+
+  </head><body>
+
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+
+
+          <div class="body" role="main">
+
+  <section id="module-game">
+<span id="game"></span><h1>game — Игровой цикл<a class="headerlink" href="#module-game" title="Ссылка на этот заголовок">¶</a></h1>
+<p>Интерактивный игровой цикл преследования в реальном времени с динамическими стенами.</p>
+<p>Модуль реализует симуляцию «Корова (P) против Волка (M)», где автономный агент
+преследует игрока по кратчайшему маршруту A* с шагом раз в <code class="docutils literal notranslate"><span class="pre">WOLF_INTERVAL_SEC</span></code>,
+а игрок может перемещаться и динамически устанавливать/ломать препятствия.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="game.play_game">
+<span class="sig-prename descclassname"><span class="pre">game.</span></span><span class="sig-name descname"><span class="pre">play_game</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/game.html#play_game"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.play_game" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Запускает основной игровой цикл симуляции «Корова (P) vs Волк (M)».</p>
+<dl class="simple">
+<dt>На каждой итерации цикла (период <code class="docutils literal notranslate"><span class="pre">FRAME_DELAY_SEC</span></code>):</dt><dd><ul class="simple">
+<li><p>пока раунд не завершён (<code class="docutils literal notranslate"><span class="pre">not</span> <span class="pre">game_over</span></code>), пересчитывает маршрут
+<code class="docutils literal notranslate"><span class="pre">astar(grid,</span> <span class="pre">wolf,</span> <span class="pre">cow)</span></code>;</p></li>
+<li><p>по таймеру <code class="docutils literal notranslate"><span class="pre">WOLF_INTERVAL_SEC</span></code> перемещает Волка на <code class="docutils literal notranslate"><span class="pre">path[1]</span></code>,
+обрабатывая поимку Коровы или полную изоляцию («Волк замурован»);</p></li>
+<li><p>отрисовывает кадр через <code class="docutils literal notranslate"><span class="pre">render_frame()</span></code>;</p></li>
+<li><p>опрашивает клавиатуру через <code class="docutils literal notranslate"><span class="pre">poll_key()</span></code>: движение (<code class="docutils literal notranslate"><span class="pre">WASD</span></code>/стрелки),
+переключение динамической стены (<code class="docutils literal notranslate"><span class="pre">F</span></code> с защитой рамки и клетки Волка),
+выбор карты (<code class="docutils literal notranslate"><span class="pre">1..4</span></code>), вызов бенчмарка (<code class="docutils literal notranslate"><span class="pre">B</span></code>), рестарт (<code class="docutils literal notranslate"><span class="pre">R</span></code>) и
+выход (<code class="docutils literal notranslate"><span class="pre">Q</span></code>).</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+          </div>
+
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">Algo — поиск пути</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="main.html">main — Запуск программы</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">config — Настройки</a></li>
+<li class="toctree-l1"><a class="reference internal" href="maps.html">maps — Карты</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algorithms.html">algorithms — Поиск пути</a></li>
+<li class="toctree-l1"><a class="reference internal" href="benchmark.html">benchmark — Сравнение алгоритмов</a></li>
+<li class="toctree-l1"><a class="reference internal" href="io_handler.html">io_handler — Консольный ввод и вывод</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">game — Игровой цикл</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="io_handler.html" title="предыдущая глава">io_handler — Консольный ввод и вывод</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+
+
+
+      <a href="_sources/game.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+
+
+
+  </body>
+</html>

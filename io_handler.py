@@ -8,6 +8,8 @@
 
 import os
 import sys
+from contextlib import contextmanager
+from select import select
 
 from config import ARROWS, BEEP_DURATION_MS, BEEP_FREQ_HZ, DIRS, HAS_SOUND
 
@@ -21,27 +23,46 @@ if HAS_SOUND:
 
 
 def init_console() -> None:
-    """Активирует поддержку ANSI-последовательностей в консоли Windows.
+    """Настраивает вывод UTF-8 и включает ANSI в консоли Windows."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    if os.name == "nt":
+        os.system("")
 
-    Выполняет ``os.system("")``, что переводит ``cmd.exe`` в режим обработки
-    виртуального терминала для корректной работы ``\\033[H``.
 
-    Returns:
-        None
+@contextmanager
+def keyboard_mode():
+    """Включает посимвольный ввод на POSIX до выхода из игрового цикла.
+
+    Восстанавливает параметры терминала и при прерывании игры через Ctrl+C.
+    В Windows чтение через ``msvcrt`` не требует перенастройки терминала.
     """
-    os.system("")
+    if os.name != "posix":
+        yield
+        return
+
+    import termios
+    import tty
+
+    fd = sys.stdin.fileno()
+    saved = termios.tcgetattr(fd)
+    try:
+        tty.setcbreak(fd, termios.TCSANOW)
+        yield
+    finally:
+        termios.tcsetattr(fd, termios.TCSADRAIN, saved)
 
 
 def clear_screen() -> None:
-    """Выполняет полную очистку экрана консоли.
-
-    Использует команду ``cls`` в Windows (``os.name == "nt"``) и ``clear``
-    в POSIX-системах.
-
-    Returns:
-        None
-    """
-    os.system("cls" if os.name == "nt" else "clear")
+    """Очищает терминал, пропуская перенаправленный вывод."""
+    if not sys.stdout.isatty():
+        return
+    if os.name == "nt":
+        os.system("cls")
+    else:
+        sys.stdout.write("\033[2J\033[H")
+        sys.stdout.flush()
 
 
 def play_beep() -> None:
@@ -60,10 +81,9 @@ def play_beep() -> None:
 def poll_key():
     """Выполняет неблокирующее чтение нажатой клавиши клавиатуры.
 
-    Поддерживает клавиши ``WASD``, стрелки (``msvcrt`` extended codes
-    ``\\x00`` / ``\\xe0``) и одиночные символьные команды (``F``, ``1..4``,
-    ``B``, ``R``, ``Q``). Вне Windows или при пустом буфере возвращает
-    ``(None, None)``.
+    В Windows читает коды ``msvcrt``, в Linux и macOS — байты терминала
+    в режиме ``keyboard_mode()``. Поддерживает WASD, стрелки и команды игры.
+    При пустом буфере возвращает ``(None, None)``.
 
     Returns:
         tuple[str | None, tuple[int, int] | None]: Пара ``(cmd, direction)``,
@@ -72,13 +92,30 @@ def poll_key():
             клавиш ``cmd`` — строковый код символа в нижнем регистре и
             ``direction is None``.
     """
-    if msvcrt is None or not msvcrt.kbhit():
-        return None, None
-    ch = msvcrt.getch()
-    if ch in (b"\x00", b"\xe0"):
-        ext = msvcrt.getch()
-        return "move", ARROWS.get(ext)
-    c = ch.decode("latin-1", errors="ignore").lower()
+    if msvcrt is not None:
+        if not msvcrt.kbhit():
+            return None, None
+        ch = msvcrt.getch()
+        if ch in (b"\x00", b"\xe0"):
+            return "move", ARROWS.get(msvcrt.getch())
+    else:
+        if os.name != "posix" or not sys.stdin.isatty():
+            return None, None
+        fd = sys.stdin.fileno()
+        if not select([fd], [], [], 0)[0]:
+            return None, None
+        ch = os.read(fd, 1)
+        if not ch or ch == b"\x04":
+            return "q", None
+        if ch == b"\x1b":
+            # Стрелки передаются как ESC [ A..D или ESC O A..D.
+            if not select([fd], [], [], 0.02)[0] or os.read(fd, 1) not in (b"[", b"O"):
+                return None, None
+            if not select([fd], [], [], 0.02)[0]:
+                return None, None
+            key = {b"A": "w", b"B": "s", b"C": "d", b"D": "a"}.get(os.read(fd, 1))
+            return ("move", DIRS[key]) if key else (None, None)
+    c = ch.decode("ascii", errors="ignore").lower()
     if c in DIRS:
         return "move", DIRS[c]
     return c, None
