@@ -27,7 +27,7 @@
 
 ## Быстрый старт
 
-Для игры, бенчмарка и всех 97 тестов нужен Python 3.8+ без пакетов из
+Для игры, бенчмарка и всех 100 тестов нужен Python 3.8+ без пакетов из
 `pip`. Для игры откройте обычный интерактивный терминал с поддержкой ANSI
 и UTF-8. Для большой карты рекомендуется окно от 90 столбцов и 44 строк.
 
@@ -47,7 +47,7 @@ cd algo
 ### Запуск из корня проекта
 
 В каждом блоке первая команда запускает игру (выход по `Q`), вторая —
-бенчмарк, третья — 97 тестов. Для бенчмарка с переходом в игру запустите
+бенчмарк, третья — 100 тестов. Для бенчмарка с переходом в игру запустите
 `main.py` без флагов.
 
 **Windows PowerShell 5.1**
@@ -95,12 +95,10 @@ python3 -m unittest discover -s tests -v
 ├── maps.py          # генерация 4 карт, is_walkable(), get_neighbors()
 ├── algorithms.py    # reconstruct(), astar(), dijkstra(), bfs()
 ├── benchmark.py     # collect_benchmark_stats(), run_benchmark()
-├── io_handler.py    # init_console(), clear_screen(), play_beep(),
-│                    # poll_key(), render_frame()
+├── io_handler.py    # init_console(), keyboard_mode(), clear_screen(),
+│                    # play_beep(), poll_key(), render_frame()
 ├── game.py          # play_game(): цикл реального времени
-├── tests/           # 7 модулей автотестов на стандартном unittest
-│                    # (test_config, test_maps, test_algorithms,
-│                    #  test_io_handler, test_benchmark, test_game, test_main)
+├── tests/           # 18 файлов по функциям и отдельный test_config.py
 ├── README.md
 └── .gitignore
 ```
@@ -258,7 +256,39 @@ python -m compileall -q config.py maps.py algorithms.py io_handler.py benchmark.
 python main.py --benchmark-only
 ```
 
-Прогон полного набора модульных тестов:
+### Модульные тесты
+
+Для каждой из 18 функций выделен файл `tests/test_<имя_функции>.py`.
+Внутри него каждый метод проверяет один сценарий этой функции.
+В `config.py` функций нет. Отдельный файл `tests/test_config.py` проверяет
+константы и доступность звука. Всего в 19 файлах 100 тестов.
+
+| Модуль | Функция | Файл тестов | Сценариев |
+|---|---|---|---:|
+| `main.py` | `parse_args()` | [`tests/test_parse_args.py`](tests/test_parse_args.py) | 3 |
+| `main.py` | `main()` | [`tests/test_main.py`](tests/test_main.py) | 3 |
+| `maps.py` | `build_map()` | [`tests/test_build_map.py`](tests/test_build_map.py) | 12 |
+| `maps.py` | `is_walkable()` | [`tests/test_is_walkable.py`](tests/test_is_walkable.py) | 6 |
+| `maps.py` | `get_neighbors()` | [`tests/test_get_neighbors.py`](tests/test_get_neighbors.py) | 2 |
+| `algorithms.py` | `reconstruct()` | [`tests/test_reconstruct.py`](tests/test_reconstruct.py) | 2 |
+| `algorithms.py` | `astar()` | [`tests/test_astar.py`](tests/test_astar.py) | 7 |
+| `algorithms.py` | `dijkstra()` | [`tests/test_dijkstra.py`](tests/test_dijkstra.py) | 7 |
+| `algorithms.py` | `bfs()` | [`tests/test_bfs.py`](tests/test_bfs.py) | 7 |
+| `benchmark.py` | `collect_benchmark_stats()` | [`tests/test_collect_benchmark_stats.py`](tests/test_collect_benchmark_stats.py) | 8 |
+| `benchmark.py` | `run_benchmark()` | [`tests/test_run_benchmark.py`](tests/test_run_benchmark.py) | 4 |
+| `io_handler.py` | `init_console()` | [`tests/test_init_console.py`](tests/test_init_console.py) | 1 |
+| `io_handler.py` | `keyboard_mode()` | [`tests/test_keyboard_mode.py`](tests/test_keyboard_mode.py) | 3 |
+| `io_handler.py` | `clear_screen()` | [`tests/test_clear_screen.py`](tests/test_clear_screen.py) | 2 |
+| `io_handler.py` | `play_beep()` | [`tests/test_play_beep.py`](tests/test_play_beep.py) | 2 |
+| `io_handler.py` | `poll_key()` | [`tests/test_poll_key.py`](tests/test_poll_key.py) | 5 |
+| `io_handler.py` | `render_frame()` | [`tests/test_render_frame.py`](tests/test_render_frame.py) | 2 |
+| `game.py` | `play_game()` | [`tests/test_play_game.py`](tests/test_play_game.py) | 14 |
+| `config.py` | Константы и инициализация | [`tests/test_config.py`](tests/test_config.py) | 10 |
+
+[Полный список сценариев и результаты запуска](docs/TEST_REPORT.md)
+
+Чтобы проверить только `poll_key()`, выполните `python -m unittest tests.test_poll_key -v`.
+Для запуска всех тестов из корня проекта выполните
 
 ```bash
 python -m unittest discover -s tests -v

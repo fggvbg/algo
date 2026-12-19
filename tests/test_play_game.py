@@ -18,7 +18,7 @@ def _small_map():
     return grid, (1, 1), (3, 3)
 
 
-class TestGame(unittest.TestCase):
+class TestPlayGame(unittest.TestCase):
     def mock_game(self, name, **kwargs):
         patcher = patch.object(game, name, **kwargs)
         self.addCleanup(patcher.stop)

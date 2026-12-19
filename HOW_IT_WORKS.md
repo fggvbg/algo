@@ -97,7 +97,7 @@
 
 ### Автотесты (`tests/`)
 - Все тесты написаны на встроенном модуле **`unittest`** (без `pytest` и сторонних пакетов).
-- Покрыта каждая функция всех 7 модулей (`test_algorithms.py`, `test_benchmark.py`, `test_config.py`, `test_game.py`, `test_io_handler.py`, `test_main.py`, `test_maps.py`).
+- Для каждой функции выделен отдельный файл. Например, `tests/test_main.py` проверяет только `main()`, а `tests/test_parse_args.py` — только `parse_args()`. [Таблица соответствия и результаты](docs/TEST_REPORT.md) включают также проверки настроек `config.py`.
 - Консольный ввод/вывод (`msvcrt`, `winsound`, `sys.stdout`) и таймеры в тестах подменяются через `unittest.mock.patch`, поэтому тесты выполняются без ручного ввода. Команда запуска
   ```bash
   python -m unittest discover -s tests -v

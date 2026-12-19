@@ -1,4 +1,4 @@
-"""Тесты точки входа и CLI-аргументов (main.py)."""
+"""Тесты функции main.main()."""
 
 import unittest
 from types import SimpleNamespace
@@ -12,24 +12,6 @@ class TestMain(unittest.TestCase):
         for patcher in (patch("main.keyboard_mode"), patch("main.sys.stdin.isatty", return_value=True)):
             self.addCleanup(patcher.stop)
             patcher.start()
-
-    def test_parse_args_default(self) -> None:
-        with patch("sys.argv", ["main.py"]):
-            args = main.parse_args()
-            self.assertFalse(args.benchmark_only)
-            self.assertFalse(args.play_only)
-
-    def test_parse_args_benchmark_only(self) -> None:
-        with patch("sys.argv", ["main.py", "--benchmark-only"]):
-            args = main.parse_args()
-            self.assertTrue(args.benchmark_only)
-            self.assertFalse(args.play_only)
-
-    def test_parse_args_play_only(self) -> None:
-        with patch("sys.argv", ["main.py", "--play-only"]):
-            args = main.parse_args()
-            self.assertFalse(args.benchmark_only)
-            self.assertTrue(args.play_only)
 
     def test_main_benchmark_only(self) -> None:
         with patch("main.parse_args", return_value=SimpleNamespace(benchmark_only=True, play_only=False)), patch(
