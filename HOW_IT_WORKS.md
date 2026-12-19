@@ -98,12 +98,13 @@
 ### Автотесты (`tests/`)
 - Все тесты написаны на встроенном модуле **`unittest`** (без `pytest` и сторонних пакетов).
 - Покрыта каждая функция всех 7 модулей (`test_algorithms.py`, `test_benchmark.py`, `test_config.py`, `test_game.py`, `test_io_handler.py`, `test_main.py`, `test_maps.py`).
-- Консольный ввод/вывод (`msvcrt`, `winsound`, `sys.stdout`) и таймеры в тестах подменяются через `unittest.mock.patch`, поэтому все **22 теста** проходят полностью автономно за < 1 секунду:
+- Консольный ввод/вывод (`msvcrt`, `winsound`, `sys.stdout`) и таймеры в тестах подменяются через `unittest.mock.patch`, поэтому тесты выполняются без ручного ввода. Команда запуска
   ```bash
   python -m unittest discover -s tests -v
   ```
 
-### Генерация документации (`docs/api/` и `mkdocs.yml`)
+### Генерация документации
+- Основной справочник собирает [Sphinx по инструкции в README](README.md#документация).
 - Во всех 7 `.py` файлах написаны подробные docstrings в формате **Google Style**.
 - Скрипт `docs/generate_docs.py` вызывает встроенный в Python модуль `pydoc` и одной командой (без сторонних библиотек) собирает статический HTML-справочник для всех 7 модулей в папку `docs/api/`:
   ```bash

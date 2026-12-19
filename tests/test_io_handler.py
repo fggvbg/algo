@@ -9,21 +9,22 @@ import io_handler
 
 
 class TestIOHandler(unittest.TestCase):
-    def test_init_console(self) -> None:
+    def test_init_console_enables_ansi(self) -> None:
         with patch("io_handler.os.system") as mock_system:
             io_handler.init_console()
             mock_system.assert_called_once_with("")
 
-    def test_clear_screen(self) -> None:
+    def test_clear_screen_windows(self) -> None:
         with patch("io_handler.os.name", "nt"), patch("io_handler.os.system") as mock_system:
             io_handler.clear_screen()
             mock_system.assert_called_once_with("cls")
 
+    def test_clear_screen_posix(self) -> None:
         with patch("io_handler.os.name", "posix"), patch("io_handler.os.system") as mock_system:
             io_handler.clear_screen()
             mock_system.assert_called_once_with("clear")
 
-    def test_play_beep(self) -> None:
+    def test_play_beep_enabled(self) -> None:
         fake_winsound = SimpleNamespace(Beep=MagicMock())
         with patch("io_handler.HAS_SOUND", True), patch.object(
             io_handler, "winsound", fake_winsound, create=True
@@ -33,35 +34,40 @@ class TestIOHandler(unittest.TestCase):
                 io_handler.BEEP_FREQ_HZ, io_handler.BEEP_DURATION_MS
             )
 
-        fake_winsound.Beep.reset_mock()
+    def test_play_beep_disabled(self) -> None:
+        fake_winsound = SimpleNamespace(Beep=MagicMock())
         with patch("io_handler.HAS_SOUND", False), patch.object(
             io_handler, "winsound", fake_winsound, create=True
         ):
             io_handler.play_beep()
             fake_winsound.Beep.assert_not_called()
 
-    def test_poll_key(self) -> None:
+    def test_poll_key_no_msvcrt(self) -> None:
         with patch("io_handler.msvcrt", None):
             self.assertEqual(io_handler.poll_key(), (None, None))
 
+    def test_poll_key_idle(self) -> None:
         idle_msvcrt = SimpleNamespace(kbhit=lambda: False)
         with patch("io_handler.msvcrt", idle_msvcrt):
             self.assertEqual(io_handler.poll_key(), (None, None))
 
+    def test_poll_key_uppercase_wasd(self) -> None:
         wasd_msvcrt = SimpleNamespace(kbhit=lambda: True, getch=lambda: b"W")
         with patch("io_handler.msvcrt", wasd_msvcrt):
             self.assertEqual(io_handler.poll_key(), ("move", (0, -1)))
 
+    def test_poll_key_right_arrow(self) -> None:
         arrow_seq = iter([b"\xe0", b"M"])
         arrow_msvcrt = SimpleNamespace(kbhit=lambda: True, getch=lambda: next(arrow_seq))
         with patch("io_handler.msvcrt", arrow_msvcrt):
             self.assertEqual(io_handler.poll_key(), ("move", (1, 0)))
 
+    def test_poll_key_command(self) -> None:
         cmd_msvcrt = SimpleNamespace(kbhit=lambda: True, getch=lambda: b"F")
         with patch("io_handler.msvcrt", cmd_msvcrt):
             self.assertEqual(io_handler.poll_key(), ("f", None))
 
-    def test_render_frame(self) -> None:
+    def test_render_frame_active_path(self) -> None:
         grid = [
             [1, 1, 1, 1],
             [1, 0, 0, 1],
@@ -86,6 +92,8 @@ class TestIOHandler(unittest.TestCase):
         self.assertIn("P * #", rendered)
         self.assertIn("o M #", rendered)
 
+    def test_render_frame_collision(self) -> None:
+        grid = [[0, 0], [0, 0]]
         overlap_buf = io.StringIO()
         with patch("io_handler.sys.stdout", overlap_buf):
             io_handler.render_frame(grid, (1, 1), (1, 1), None, set(), 2, "Поймана")

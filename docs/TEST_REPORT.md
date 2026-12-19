@@ -1,0 +1,146 @@
+# Результаты unittest
+
+Команда запуска из корня проекта
+
+```text
+python -m unittest discover -s tests -v
+Ran 97 tests in 0.082s
+
+OK
+```
+
+Все 17 функций проверены отдельными методами. В `config.py` нет функций, поэтому тесты проверяют константы и инициализацию звука.
+
+После [сборки Sphinx](../README.md#документация) откройте `docs/build/html/index.html`.
+
+## `tests/test_main.py` (6)
+
+```text
+test_main_benchmark_only
+test_main_default
+test_main_play_only
+test_parse_args_benchmark_only
+test_parse_args_default
+test_parse_args_play_only
+```
+
+## `tests/test_config.py` (10)
+
+```text
+test_arrows_scan_codes
+test_beep_duration_positive
+test_beep_frequency_positive
+test_benchmark_repeats_map4_default
+test_dirs_wasd
+test_frame_delay_positive
+test_has_sound_with_winsound
+test_has_sound_without_winsound
+test_map_names_ids
+test_wolf_interval_positive
+```
+
+## `tests/test_maps.py` (20)
+
+```text
+test_build_map_1_deterministic
+test_build_map_1_layout
+test_build_map_2_deterministic
+test_build_map_2_layout
+test_build_map_3_deterministic
+test_build_map_3_layout
+test_build_map_4_deterministic
+test_build_map_4_layout
+test_build_map_rejects_above_range
+test_build_map_rejects_boolean
+test_build_map_rejects_negative
+test_build_map_rejects_zero
+test_get_neighbors_corner
+test_get_neighbors_excludes_walls
+test_is_walkable_above_grid
+test_is_walkable_below_grid
+test_is_walkable_left_edge_outside
+test_is_walkable_open
+test_is_walkable_right_edge_outside
+test_is_walkable_wall
+```
+
+## `tests/test_algorithms.py` (23)
+
+```text
+test_astar_blocked_goal
+test_astar_blocked_start
+test_astar_map_1_shortest_path
+test_astar_map_2_shortest_path
+test_astar_map_3_unreachable
+test_astar_map_4_shortest_path
+test_astar_same_start_goal
+test_bfs_blocked_goal
+test_bfs_blocked_start
+test_bfs_map_1_shortest_path
+test_bfs_map_2_shortest_path
+test_bfs_map_3_unreachable
+test_bfs_map_4_shortest_path
+test_bfs_same_start_goal
+test_dijkstra_blocked_goal
+test_dijkstra_blocked_start
+test_dijkstra_map_1_shortest_path
+test_dijkstra_map_2_shortest_path
+test_dijkstra_map_3_unreachable
+test_dijkstra_map_4_shortest_path
+test_dijkstra_same_start_goal
+test_reconstruct_parent_chain
+test_reconstruct_single_node
+```
+
+## `tests/test_benchmark.py` (12)
+
+```text
+test_collect_benchmark_stats_all_maps
+test_collect_benchmark_stats_map1_entries
+test_collect_benchmark_stats_map2_entries
+test_collect_benchmark_stats_map3_entries
+test_collect_benchmark_stats_map4_average
+test_collect_benchmark_stats_map4_entries
+test_collect_benchmark_stats_map4_node_reduction
+test_collect_benchmark_stats_map4_path_length
+test_run_benchmark_node_reduction
+test_run_benchmark_table_header
+test_run_benchmark_wait_for_enter
+test_run_benchmark_without_prompt
+```
+
+## `tests/test_io_handler.py` (12)
+
+```text
+test_clear_screen_posix
+test_clear_screen_windows
+test_init_console_enables_ansi
+test_play_beep_disabled
+test_play_beep_enabled
+test_poll_key_command
+test_poll_key_idle
+test_poll_key_no_msvcrt
+test_poll_key_right_arrow
+test_poll_key_uppercase_wasd
+test_render_frame_active_path
+test_render_frame_collision
+```
+
+## `tests/test_game.py` (14)
+
+```text
+test_play_game_collision_stops_search
+test_play_game_move_into_wall
+test_play_game_move_right
+test_play_game_no_path_on_timer
+test_play_game_open_benchmark
+test_play_game_place_wall
+test_play_game_protect_border
+test_play_game_protect_wolf_cell
+test_play_game_quit
+test_play_game_remove_wall
+test_play_game_restart_resets_direction
+test_play_game_select_map
+test_play_game_wolf_catches_cow_on_timer
+test_play_game_wolf_waits_before_deadline
+```

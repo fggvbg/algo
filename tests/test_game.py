@@ -6,7 +6,7 @@ from unittest.mock import patch
 import game
 
 
-def _small_map(_map_id: int):
+def _small_map():
     # 5x5 открытое поле со стенами по периметру: корова (1,1), волк (3,3)
     grid = [
         [1, 1, 1, 1, 1],
@@ -19,113 +19,100 @@ def _small_map(_map_id: int):
 
 
 class TestGame(unittest.TestCase):
-    def test_play_game_movement_walls_benchmark_restart_and_quit(self) -> None:
-        # 1) Шаг вправо ('d'), стена вперед ('f'), бенчмарк ('b'),
-        #    шаг вниз ('s') -> last_dir=(0,1), рестарт ('r') -> last_dir сброшен в (1,0),
-        #    проверка 'f' после рестарта ставит стену в (2,1), смена карты ('2'), выход ('q').
-        keys = iter(
-            [
-                ("move", (1, 0)),
-                ("f", None),
-                ("b", None),
-                ("move", (0, 1)),
-                ("r", None),
-                ("f", None),
-                ("2", None),
-                ("q", None),
-            ]
-        )
-        frames = []
+    def mock_game(self, name, **kwargs):
+        patcher = patch.object(game, name, **kwargs)
+        self.addCleanup(patcher.stop)
+        return patcher.start()
 
-        def fake_render(grid, cow, wolf, path, visited, map_id, status):
-            frames.append(([row[:] for row in grid], cow, wolf, map_id, status))
+    def setUp(self):
+        self.grid, self.cow, self.wolf = _small_map()
+        self.clock = self.mock_game("time")
+        self.clock.perf_counter.return_value = 0.0
+        self.render = self.mock_game("render_frame")
+        self.clear = self.mock_game("clear_screen")
+        self.beep = self.mock_game("play_beep")
+        self.benchmark = self.mock_game("run_benchmark")
+        self.search = self.mock_game("astar", wraps=game.astar)
 
-        with patch("game.build_map", side_effect=_small_map), patch(
-            "game.poll_key", side_effect=lambda: next(keys, ("q", None))
-        ), patch("game.render_frame", side_effect=fake_render), patch(
-            "game.clear_screen"
-        ) as mock_clear, patch("game.run_benchmark") as mock_bench, patch(
-            "game.play_beep"
-        ), patch("game.time.sleep"), patch(
-            "game.time.perf_counter", return_value=0.0
+    def play(self, *commands):
+        keys = [*commands, ("q", None)]
+        with patch("game.build_map", side_effect=self.build_map), patch(
+            "game.poll_key", side_effect=keys
         ):
             game.play_game()
+        return self.render.call_args.args
 
-        mock_bench.assert_called_once()
-        self.assertGreaterEqual(mock_clear.call_count, 4)
+    def build_map(self, map_id):
+        return [row[:] for row in self.grid], self.cow, self.wolf
 
-        # После ('r') и сразу ('f') стена должна появиться в (cow[0]+1, cow[1]) = (2, 1), а не в (1, 2)
-        grid_after_restart_wall = frames[6][0]
-        self.assertEqual(grid_after_restart_wall[1][2], 1)
-        self.assertEqual(grid_after_restart_wall[2][1], 0)
-        self.assertEqual(frames[7][3], 2)
+    def test_play_game_move_right(self) -> None:
+        frame = self.play(("move", (1, 0)))
+        self.assertEqual(frame[1], (2, 1))
 
-    def test_play_game_game_over_stops_astar_recalculation(self) -> None:
-        # Корова делает шаг на клетку волка -> game_over=True, следующие 3 холостых тика не вызывают astar()
-        def adjacent_map(_map_id: int):
-            grid = [
-                [1, 1, 1, 1, 1],
-                [1, 0, 0, 0, 1],
-                [1, 0, 0, 0, 1],
-                [1, 0, 0, 0, 1],
-                [1, 1, 1, 1, 1],
-            ]
-            return grid, (1, 1), (2, 1)
+    def test_play_game_move_into_wall(self) -> None:
+        frame = self.play(("move", (-1, 0)))
+        self.assertEqual(frame[1], self.cow)
+        self.assertIn("Там стена", frame[6])
 
-        keys = iter(
-            [
-                ("move", (1, 0)),  # корова набегает на волка (2,1) -> game_over
-                (None, None),
-                (None, None),
-                ("q", None),
-            ]
-        )
-        astar_calls = []
+    def test_play_game_place_wall(self) -> None:
+        frame = self.play(("f", None))
+        self.assertEqual(frame[0][1][2], 1)
 
-        def spy_astar(grid, start, goal):
-            astar_calls.append((start, goal))
-            return [start, goal], {start, goal}, 0.01
+    def test_play_game_remove_wall(self) -> None:
+        self.grid[1][2] = 1
+        frame = self.play(("f", None))
+        self.assertEqual(frame[0][1][2], 0)
 
-        with patch("game.build_map", side_effect=adjacent_map), patch(
-            "game.astar", side_effect=spy_astar
-        ), patch("game.poll_key", side_effect=lambda: next(keys, ("q", None))), patch(
-            "game.render_frame"
-        ), patch("game.clear_screen"), patch("game.play_beep") as mock_beep, patch(
-            "game.time.sleep"
-        ), patch("game.time.perf_counter", return_value=0.0):
-            game.play_game()
+    def test_play_game_protect_border(self) -> None:
+        frame = self.play(("move", (-1, 0)), ("f", None))
+        self.assertEqual(frame[0][1][0], 1)
 
-        mock_beep.assert_called_once()
-        # Первый кадр: astar вызывается; после наступления game_over на 2-м..4-м кадрах повторных вызовов нет
-        self.assertEqual(len(astar_calls), 1)
+    def test_play_game_protect_wolf_cell(self) -> None:
+        self.wolf = (2, 1)
+        frame = self.play(("f", None))
+        self.assertEqual(frame[0][1][2], 0)
 
-    def test_play_game_wolf_catches_cow_on_timer_and_walled_wolf(self) -> None:
-        # Проверяем ветку движения волка по таймеру и статус "Волк замурован"
-        def walled_map(_map_id: int):
-            grid = [
-                [1, 1, 1, 1, 1],
-                [1, 0, 1, 0, 1],
-                [1, 1, 1, 0, 1],
-                [1, 0, 0, 0, 1],
-                [1, 1, 1, 1, 1],
-            ]
-            return grid, (1, 1), (3, 3)
+    def test_play_game_open_benchmark(self) -> None:
+        self.play(("b", None))
+        self.benchmark.assert_called_once_with()
 
-        statuses = []
-        keys = iter([(None, None), ("q", None)])
-        times = iter([0.0, 10.0, 20.0, 30.0])
+    def test_play_game_restart_resets_direction(self) -> None:
+        frame = self.play(("move", (0, 1)), ("r", None), ("f", None))
+        self.assertEqual(frame[0][1][2], 1)
+        self.assertEqual(frame[0][2][1], 0)
 
-        with patch("game.build_map", side_effect=walled_map), patch(
-            "game.poll_key", side_effect=lambda: next(keys, ("q", None))
-        ), patch(
-            "game.render_frame",
-            side_effect=lambda _g, _c, _w, _p, _v, _m, st: statuses.append(st),
-        ), patch("game.clear_screen"), patch("game.play_beep"), patch(
-            "game.time.sleep"
-        ), patch("game.time.perf_counter", side_effect=lambda: next(times, 30.0)):
-            game.play_game()
+    def test_play_game_select_map(self) -> None:
+        frame = self.play(("2", None))
+        self.assertEqual(frame[5], 2)
 
-        self.assertTrue(any("замурован" in st for st in statuses))
+    def test_play_game_quit(self) -> None:
+        self.play()
+        self.render.assert_called_once()
+        self.assertEqual(self.clear.call_count, 2)
+
+    def test_play_game_collision_stops_search(self) -> None:
+        self.wolf = (2, 1)
+        self.play(("move", (1, 0)), (None, None))
+        self.search.assert_called_once()
+        self.beep.assert_called_once()
+
+    def test_play_game_wolf_waits_before_deadline(self) -> None:
+        frame = self.play()
+        self.assertEqual(frame[2], self.wolf)
+
+    def test_play_game_wolf_catches_cow_on_timer(self) -> None:
+        self.wolf = (2, 1)
+        self.clock.perf_counter.side_effect = [0.0, game.WOLF_INTERVAL_SEC]
+        frame = self.play()
+        self.assertEqual(frame[2], self.cow)
+        self.assertIn("Волк догнал", frame[6])
+        self.beep.assert_called_once()
+
+    def test_play_game_no_path_on_timer(self) -> None:
+        self.grid[1][2] = self.grid[2][1] = 1
+        self.clock.perf_counter.side_effect = [0.0, game.WOLF_INTERVAL_SEC]
+        frame = self.play()
+        self.assertIn("замурован", frame[6])
 
 
 if __name__ == "__main__":
