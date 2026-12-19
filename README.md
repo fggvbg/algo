@@ -25,66 +25,93 @@
 - звуковое оповещение при поимке коровы (при наличии `winsound`);
 - CLI-режимы `--benchmark-only` и `--play-only`.
 
-## Быстрый старт
+## Быстрый запуск
 
-Для игры, бенчмарка и всех 100 тестов нужен Python 3.8+ без пакетов из
-`pip`. Для игры откройте обычный интерактивный терминал с поддержкой ANSI
-и UTF-8. Для большой карты рекомендуется окно от 90 столбцов и 44 строк.
+После скачивания проекта **интернет и `pip install` не нужны**. Для программы
+и всех 100 тестов достаточно Python 3.8+. Готовая документация Sphinx
+открывается в браузере без установки Python и Sphinx.
 
-### Получение проекта
+### Windows (cmd или PowerShell 5.1)
 
-В PowerShell 5.1, cmd, Linux или macOS выполните команды по одной
+Выполняйте команды по одной строке. Если Windows не находит `python`,
+попробуйте заменить его на `py -3`.
+
+**1. Скачайте проект целиком и перейдите в его папку.** Выберите один способ.
+
+Если установлен Git, откройте терминал в папке, где хотите сохранить проект.
 
 ```text
 git clone https://github.com/fggvbg/algo.git
 cd algo
 ```
 
-Без Git скачайте [ZIP ветки main](https://github.com/fggvbg/algo/archive/refs/heads/main.zip),
-распакуйте архив целиком и откройте терминал в папке `algo-main`, где лежит
-`main.py`. В этом случае команды клонирования и `cd algo` пропустите.
+Если папка `algo` уже содержит старую копию, используйте вместо этих команд
+новое имя папки.
 
-### Запуск из корня проекта
-
-В каждом блоке первая команда запускает игру (выход по `Q`), вторая —
-бенчмарк, третья — 100 тестов. Для бенчмарка с переходом в игру запустите
-`main.py` без флагов.
-
-**Windows PowerShell 5.1**
-
-```powershell
-python main.py --play-only
-python main.py --benchmark-only
-python -m unittest discover -s tests -v
-Start-Process "docs/build/html/index.html"
+```text
+git clone https://github.com/fggvbg/algo.git algo_new
+cd algo_new
 ```
 
-**Windows cmd**
+Без Git откройте [репозиторий](https://github.com/fggvbg/algo), выберите
+**Code → Download ZIP** и полностью распакуйте архив. Откройте терминал
+в папке `algo-main`, где лежит `main.py`, и переходите к шагу 2.
 
-```bat
-python main.py --play-only
-python main.py --benchmark-only
+**Не скачивайте `index.html` отдельно.** Для работы справочника нужны
+остальные страницы, стили и скрипты из `docs/build/html/`.
+
+**2. Запустите все 100 юнит-тестов.** В конце вывода должны появиться
+`Ran 100 tests` и `OK`.
+
+```text
 python -m unittest discover -s tests -v
-start "" "docs/build/html/index.html"
 ```
 
-Если Windows не находит `python`, попробуйте `py -3`.
+**3. Запустите программу.** Для большой карты рекомендуется окно терминала
+от 90 столбцов и 44 строк. После бенчмарка нажмите Enter для перехода в игру.
+Чтобы выйти и вернуться в терминал, нажмите Q в английской раскладке.
 
-**Linux и macOS**
+```text
+python main.py
+```
+
+При желании запустите только бенчмарк.
+
+```text
+python main.py --benchmark-only
+```
+
+Чтобы сразу перейти в игру, выполните отдельную команду.
+
+```text
+python main.py --play-only
+```
+
+**4. Откройте [офлайн-документацию Sphinx](docs/build/html/index.html) из папки проекта.**
+
+```text
+start docs\build\html\index.html
+```
+
+### Linux и macOS
+
+Выполните шаги 1–3, заменив `python` на `python3`. Для шага 4 выберите
+команду своей системы.
+
+**Linux**
 
 ```sh
-python3 main.py --play-only
-python3 main.py --benchmark-only
-python3 -m unittest discover -s tests -v
+xdg-open docs/build/html/index.html
 ```
 
-Для открытия справочника в Linux выполните `xdg-open docs/build/html/index.html`,
-в macOS — `open docs/build/html/index.html`.
+**macOS**
 
-На любой ОС можно открыть [готовый справочник Sphinx](docs/build/html/index.html)
-двойным щелчком по `index.html`. Интернет, Python и Sphinx для просмотра
-не нужны. Сохраните соседние папки и файлы. На GitHub ссылка показывает
-исходный HTML, для просмотра в браузере откройте локальную копию.
+```sh
+open docs/build/html/index.html
+```
+
+На любой ОС справочник также можно открыть двойным щелчком по
+`docs/build/html/index.html` в распакованном проекте.
 
 ## Структура проекта
 
