@@ -136,8 +136,8 @@ def bfs(grid, start: tuple, goal: tuple):
     """Выполняет послойный поиск кратчайшего пути в ширину (BFS).
 
     Использует двустороннюю очередь ``collections.deque`` на невзвешенной
-    4-связной сетке. Множество ``visited`` пополняется при постановке узла в
-    очередь.
+    4-связной сетке. Клетки отмечаются при добавлении в очередь, чтобы избежать
+    повторов. В результат входят только извлечённые клетки, включая цель.
 
     Args:
         grid (list[list[int]]): Двумерная матрица сетки ``grid[y][x]``.
@@ -161,6 +161,8 @@ def bfs(grid, start: tuple, goal: tuple):
     while queue:
         cur = queue.popleft()
         if cur == goal:
+            # Остаток очереди обнаружен, но ещё не обработан.
+            visited.difference_update(queue)
             return reconstruct(parent, goal), visited, (time.perf_counter() - t0) * 1000.0
 
         for nxt in get_neighbors(grid, cur):
