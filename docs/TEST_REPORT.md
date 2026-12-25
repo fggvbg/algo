@@ -3,13 +3,13 @@
 Для каждой из 18 функций выделен файл `tests/test_<имя_функции>.py`.
 Внутри него каждый метод проверяет один сценарий этой функции.
 В `config.py` функций нет. Отдельный файл `tests/test_config.py` проверяет
-константы и доступность звука. Всего в 19 файлах 100 тестов.
+константы и доступность звука. Всего в 19 файлах 101 тест.
 
 ## Полный прогон
 
 ```text
 python -m unittest discover -s tests -v
-Ran 100 tests in 0.077s
+Ran 101 tests
 
 OK
 ```
@@ -28,7 +28,7 @@ OK
 | `algorithms.py` | `reconstruct()` | [`tests/test_reconstruct.py`](../tests/test_reconstruct.py) | 2 |
 | `algorithms.py` | `astar()` | [`tests/test_astar.py`](../tests/test_astar.py) | 7 |
 | `algorithms.py` | `dijkstra()` | [`tests/test_dijkstra.py`](../tests/test_dijkstra.py) | 7 |
-| `algorithms.py` | `bfs()` | [`tests/test_bfs.py`](../tests/test_bfs.py) | 7 |
+| `algorithms.py` | `bfs()` | [`tests/test_bfs.py`](../tests/test_bfs.py) | 8 |
 | `benchmark.py` | `collect_benchmark_stats()` | [`tests/test_collect_benchmark_stats.py`](../tests/test_collect_benchmark_stats.py) | 8 |
 | `benchmark.py` | `run_benchmark()` | [`tests/test_run_benchmark.py`](../tests/test_run_benchmark.py) | 4 |
 | `io_handler.py` | `init_console()` | [`tests/test_init_console.py`](../tests/test_init_console.py) | 1 |
@@ -124,11 +124,12 @@ test_dijkstra_map_4_shortest_path
 test_dijkstra_same_start_goal
 ```
 
-### [`tests/test_bfs.py`](../tests/test_bfs.py) (7)
+### [`tests/test_bfs.py`](../tests/test_bfs.py) (8)
 
 ```text
 test_bfs_blocked_goal
 test_bfs_blocked_start
+test_bfs_excludes_pending_neighbors
 test_bfs_map_1_shortest_path
 test_bfs_map_2_shortest_path
 test_bfs_map_3_unreachable

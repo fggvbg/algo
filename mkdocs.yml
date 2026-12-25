@@ -1,7 +1,17 @@
 site_name: "ПК поиска пути A* (Algo)"
 site_description: "Техническая и проектная документация программного комплекса поиска пути A*, Дейкстры и BFS"
 repo_url: "https://github.com/fggvbg/algo"
-docs_dir: "."
+docs_dir: docs
+use_directory_urls: false
+hooks:
+  - docs/mkdocs_hook.py
+watch:
+  - README.md
+  - HOW_IT_WORKS.md
+  - DOCS.md
+  - SPEC.md
+  - PLAN.md
+  - PROGRESS.md
 site_dir: "site"
 
 theme:
@@ -15,3 +25,10 @@ nav:
   - План работ (PLAN): PLAN.md
   - Журнал прогресса (PROGRESS): PROGRESS.md
   - Сравнение стеков разработки: docs/STACK_COMPARISON.md
+  - Отчёт о тестах: docs/TEST_REPORT.md
+markdown_extensions:
+  - toc:
+      slugify: !!python/name:markdown.extensions.toc.slugify_unicode
+validation:
+  links:
+    anchors: warn

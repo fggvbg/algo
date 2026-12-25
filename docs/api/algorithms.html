@@ -51,8 +51,8 @@ Returns:<br>
  <dl><dt><a name="-bfs"><strong>bfs</strong></a>(grid, start: tuple, goal: tuple)</dt><dd><span class="code">Выполняет&nbsp;послойный&nbsp;поиск&nbsp;кратчайшего&nbsp;пути&nbsp;в&nbsp;ширину&nbsp;(BFS).<br>
 &nbsp;<br>
 Использует&nbsp;двустороннюю&nbsp;очередь&nbsp;``collections.deque``&nbsp;на&nbsp;невзвешенной<br>
-4-связной&nbsp;сетке.&nbsp;Множество&nbsp;``visited``&nbsp;пополняется&nbsp;при&nbsp;постановке&nbsp;узла&nbsp;в<br>
-очередь.<br>
+4-связной&nbsp;сетке.&nbsp;Клетки&nbsp;отмечаются&nbsp;при&nbsp;добавлении&nbsp;в&nbsp;очередь,&nbsp;чтобы&nbsp;избежать<br>
+повторов.&nbsp;В&nbsp;результат&nbsp;входят&nbsp;только&nbsp;извлечённые&nbsp;клетки,&nbsp;включая&nbsp;цель.<br>
 &nbsp;<br>
 Args:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;grid&nbsp;(list[list[int]]):&nbsp;Двумерная&nbsp;матрица&nbsp;сетки&nbsp;``grid[y][x]``.<br>

@@ -52,7 +52,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">parse_args</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""Разбирает аргументы командной строки приложения.</span>
 
-<span class="sd">    Поддерживает флаги ``--benchmark-only`` и ``--play-only``.</span>
+<span class="sd">    Поддерживает флаги ``--benchmark-only`` и ``--play-only``!</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        argparse.Namespace: Объект с булевыми атрибутами ``benchmark_only``</span>
@@ -79,6 +79,9 @@
 <a class="viewcode-back" href="../main.html#main.main">[документация]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Точка входа: инициализирует консоль и запускает бенчмарк и/или игру.</span>
+
+<span class="sd">    Для игры нужен интерактивный терминал. В режиме ``--benchmark-only``</span>
+<span class="sd">    ввод с клавиатуры не требуется.</span>
 
 <span class="sd">    Последовательность работы:</span>
 <span class="sd">        1. Активирует поддержку ANSI-последовательностей через ``init_console()``.</span>

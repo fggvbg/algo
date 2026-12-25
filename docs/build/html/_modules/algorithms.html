@@ -181,8 +181,8 @@
 <span class="w">    </span><span class="sd">"""Выполняет послойный поиск кратчайшего пути в ширину (BFS).</span>
 
 <span class="sd">    Использует двустороннюю очередь ``collections.deque`` на невзвешенной</span>
-<span class="sd">    4-связной сетке. Множество ``visited`` пополняется при постановке узла в</span>
-<span class="sd">    очередь.</span>
+<span class="sd">    4-связной сетке. Клетки отмечаются при добавлении в очередь, чтобы избежать</span>
+<span class="sd">    повторов. В результат входят только извлечённые клетки, включая цель.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        grid (list[list[int]]): Двумерная матрица сетки ``grid[y][x]``.</span>
@@ -206,6 +206,8 @@
     <span class="k">while</span> <span class="n">queue</span><span class="p">:</span>
         <span class="n">cur</span> <span class="o">=</span> <span class="n">queue</span><span class="o">.</span><span class="n">popleft</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">cur</span> <span class="o">==</span> <span class="n">goal</span><span class="p">:</span>
+            <span class="c1"># Остаток очереди обнаружен, но ещё не обработан.</span>
+            <span class="n">visited</span><span class="o">.</span><span class="n">difference_update</span><span class="p">(</span><span class="n">queue</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">reconstruct</span><span class="p">(</span><span class="n">parent</span><span class="p">,</span> <span class="n">goal</span><span class="p">),</span> <span class="n">visited</span><span class="p">,</span> <span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">t0</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1000.0</span>
 
         <span class="k">for</span> <span class="n">nxt</span> <span class="ow">in</span> <span class="n">get_neighbors</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">cur</span><span class="p">):</span>

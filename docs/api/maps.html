@@ -30,10 +30,10 @@
 <td class="singlecolumn"><dl><dt><a name="-build_map"><strong>build_map</strong></a>(map_id: int)</dt><dd><span class="code">Создаёт&nbsp;эталонную&nbsp;2D-карту&nbsp;по&nbsp;идентификатору.<br>
 &nbsp;<br>
 Доступные&nbsp;карты:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;``1``&nbsp;—&nbsp;лабиринт&nbsp;17x17&nbsp;(Recursive&nbsp;Backtracker,&nbsp;``seed=42``&nbsp;+&nbsp;2&nbsp;петли);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;``1``&nbsp;—&nbsp;лабиринт&nbsp;17x17&nbsp;(Recursive&nbsp;Backtracker,&nbsp;``seed=42``);<br>
 &nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;``2``&nbsp;—&nbsp;открытое&nbsp;поле&nbsp;15x15&nbsp;с&nbsp;U-образной&nbsp;ловушкой;<br>
 &nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;``3``&nbsp;—&nbsp;поле&nbsp;15x15&nbsp;с&nbsp;полностью&nbsp;замурованным&nbsp;финишем&nbsp;(пути&nbsp;нет);<br>
-&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;``4``&nbsp;—&nbsp;большое&nbsp;поле&nbsp;35x35&nbsp;(25%&nbsp;случайных&nbsp;стен,&nbsp;``seed=2026``&nbsp;+&nbsp;змеевидный&nbsp;коридор).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;``4``&nbsp;—&nbsp;большое&nbsp;поле&nbsp;35x35&nbsp;(вероятность&nbsp;стены&nbsp;25%&nbsp;до&nbsp;прокладки&nbsp;коридора,&nbsp;``seed=2026``).<br>
 &nbsp;<br>
 Args:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;map_id&nbsp;(int):&nbsp;Идентификатор&nbsp;карты&nbsp;в&nbsp;диапазоне&nbsp;``1..4``.<br>

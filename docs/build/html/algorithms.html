@@ -126,8 +126,8 @@
 <span class="sig-prename descclassname"><span class="pre">algorithms.</span></span><span class="sig-name descname"><span class="pre">bfs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">goal</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/algorithms.html#bfs"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#algorithms.bfs" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Выполняет послойный поиск кратчайшего пути в ширину (BFS).</p>
 <p>Использует двустороннюю очередь <code class="docutils literal notranslate"><span class="pre">collections.deque</span></code> на невзвешенной
-4-связной сетке. Множество <code class="docutils literal notranslate"><span class="pre">visited</span></code> пополняется при постановке узла в
-очередь.</p>
+4-связной сетке. Клетки отмечаются при добавлении в очередь, чтобы избежать
+повторов. В результат входят только извлечённые клетки, включая цель.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">

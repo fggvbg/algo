@@ -23,6 +23,13 @@ class TestBfs(RouteAssertions, unittest.TestCase):
         self.assertIsNone(path)
         self.assertIn(start, visited)
 
+    def test_bfs_excludes_pending_neighbors(self) -> None:
+        # Из старта доступны два соседа. Правый (цель) извлекается первым.
+        grid = [[0, 0], [0, 0]]
+        path, visited, _ = algorithms.bfs(grid, (0, 0), (1, 0))
+        self.assertEqual(path, [(0, 0), (1, 0)])
+        self.assertEqual(visited, {(0, 0), (1, 0)})
+
     def test_bfs_same_start_goal(self) -> None:
         path, visited, _ = algorithms.bfs([[0]], (0, 0), (0, 0))
         self.assertEqual(path, [(0, 0)])

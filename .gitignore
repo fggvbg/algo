@@ -38,3 +38,5 @@ Desktop.ini
 !/docs/build/html/
 /docs/build/html/.doctrees/
 /docs/build/html/.buildinfo*
+
+/site/
