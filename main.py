@@ -14,7 +14,7 @@ from io_handler import init_console, keyboard_mode
 
 
 def parse_args():
-    """Разбирает аргументы командной строки приложения.
+    """Определяет режим запуска по аргументам командной строки.
 
     Поддерживает флаги ``--benchmark-only`` и ``--play-only``.
 
