@@ -17,5 +17,6 @@ autodoc_member_order = "bysource"
 html_theme = "alabaster"
 html_show_sphinx = False
 html_show_copyright = False
+html_show_sourcelink = False
 # Локальный поиск использует searchindex.js без fetch для локальных страниц.
 html_show_search_summary = False
