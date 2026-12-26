@@ -16,7 +16,7 @@ from io_handler import init_console, keyboard_mode
 def parse_args():
     """Разбирает аргументы командной строки приложения.
 
-    Поддерживает флаги ``--benchmark-only`` и ``--play-only``!
+    Поддерживает флаги ``--benchmark-only`` и ``--play-only``///
 
     Returns:
         argparse.Namespace: Объект с булевыми атрибутами ``benchmark_only``
